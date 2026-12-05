@@ -1,0 +1,19 @@
+{
+  "name": "avalonia-skills-marketplace",
+  "owner": {
+    "name": "Avalonia Skills contributors"
+  },
+  "metadata": {
+    "description": "AI agent skills for building Avalonia cross-platform .NET apps"
+  },
+  "plugins": [
+    {
+      "name": "avalonia-skills",
+      "source": ".",
+      "description": "Version-aware Avalonia UI skills (XAML, MVVM, styling, deployment, and more)",
+      "keywords": ["avalonia", "dotnet", "xaml", "cross-platform"],
+      "category": "Developer Tools",
+      "tags": ["avalonia", "dotnet", "ui"]
+    }
+  ]
+}
