@@ -15,6 +15,34 @@ Each skill is a focused reference document: real code patterns, key APIs, and th
 
 ## Install
 
+### Grok Build (formerly Cursor)
+
+This repository is a [Grok Build Plugin](https://cursor.com/docs/plugins): it keeps the portable
+Agent Plugins [`plugin.json`](plugin.json) and adds [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json)
+plus [`.cursor-plugin/marketplace.json`](.cursor-plugin/marketplace.json) for marketplace / GitHub import.
+
+> **Note:** the on-disk folder name remains `.cursor-plugin` — that is still the Grok Build
+> plugin manifest path after the Cursor → Grok Build rename.
+
+**From Customize:** import this repository (needs `.cursor-plugin/marketplace.json`), then install
+**Avalonia Skills**. Or submit the repo at [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish)
+for the Grok Build Marketplace.
+
+**Local plugin folder** (editor / desktop) — clone or copy this repo under
+`~/.cursor/plugins/local/avalonia-skills`, then reload Grok Build
+(`Developer: Reload Window`) and confirm the skill in **Customize**:
+
+```sh
+git clone https://github.com/linuxdevel/Avalonia-skills.git ~/.cursor/plugins/local/avalonia-skills
+```
+
+**Skills-only** (also covered by `install.sh`):
+
+```sh
+curl -LsSf https://raw.githubusercontent.com/linuxdevel/Avalonia-skills/main/install.sh | bash
+# or: ./install.sh --target ~/.cursor/skills
+```
+
 ### Codex plugin
 
 From a local checkout, register the marketplace and install the plugin with a current Codex CLI:
@@ -36,7 +64,7 @@ curl -LsSf https://raw.githubusercontent.com/linuxdevel/Avalonia-skills/main/ins
 
 The installer:
 - Downloads skills to `~/.local/share/avalonia-skills/`
-- Creates symlinks in all detected agent directories (`~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/`)
+- Creates symlinks in all detected agent directories (`~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/`, `~/.cursor/skills/`, `~/.grok/skills/`)
 - Is idempotent — safe to re-run to update
 
 ### Custom target directory
@@ -105,7 +133,7 @@ Examples:
 ## Requirements
 
 - `git` or `curl` (for the installer)
-- A compatible AI agent: [OpenCode](https://opencode.ai), Claude Code, or any agent that supports the skills directory convention
+- A compatible AI agent: [OpenCode](https://opencode.ai), Claude Code, Grok Build (formerly Cursor), or any agent that supports the skills directory convention
 
 ## License
 
