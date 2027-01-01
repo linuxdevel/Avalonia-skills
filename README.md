@@ -93,6 +93,7 @@ The installer:
 - Creates `~/.agents/skills/`, `~/.cursor/skills/` and `~/.grok/skills/` if the parent directory (`~/.agents`, `~/.cursor` or `~/.grok`) already exists
 - Creates symlinks in all agent skills directories that exist (`~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/`, `~/.cursor/skills/`, `~/.grok/skills/`)
 - Is idempotent — safe to re-run to update
+- Moves an existing real `avalonia` folder to `~/.local/share/avalonia-skills-backups/` before it creates the symlink. Only the backups of the latest run that made a backup are kept; the installer deletes older ones
 
 ### Custom target directory
 
