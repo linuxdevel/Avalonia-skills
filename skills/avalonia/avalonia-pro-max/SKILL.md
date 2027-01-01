@@ -13,7 +13,7 @@ This skill is the desktop/cross-platform counterpart to `ui-ux-pro-max`. Same pr
 
 ## Avalonia Versions
 
-Supports Avalonia 11.3, 12.0 and 12.1 (latest 12.1.4). Detect the project's version first and use the `avalonia-versions` skill (version matrix, renamed APIs, label convention). In these sub-skills: **(12.0+)** / **(12.1+)** = needs that version or newer, **(11.x)** = 11.x only (removed/obsolete in 12), no label = works in 11.3, 12.0 and 12.1. Never mix 11.x and 12.x APIs. No project yet → 12.1.x on `net10.0`.
+Supports Avalonia 11.3, 12.0, 12.1 and 12.2 (latest 12.2.2). Detect the project's version first and use the `avalonia-versions` skill (version matrix, renamed APIs, label convention). In these sub-skills: **(12.0+)** / **(12.1+)** / **(12.2+)** = needs that version or newer, **(11.x)** = 11.x only (removed/obsolete in 12), no label = works in 11.3, 12.0, 12.1 and 12.2. Never mix 11.x and 12.x APIs. No project yet → 12.2.x on `net10.0`.
 
 ## When to Use
 
@@ -109,7 +109,7 @@ A pragmatic starter pack that yields a polished app with minimal effort:
 ```
 
 NuGet:
-- `Avalonia` 12.1.x (or the project's version)
+- `Avalonia` 12.2.x (or the project's version)
 - `Avalonia.Themes.Fluent` (or `SukiUI` / `Semi.Avalonia`)
 - `FluentAvaloniaUI` (3.x for Avalonia 12, 2.5.x for 11.3) — NavigationView, InfoBar, TeachingTip
 - `Lucide.Avalonia` or `Material.Icons.Avalonia` — icons

@@ -4,7 +4,7 @@ description: Use when diagnosing or improving Avalonia performance — slow scro
 ---
 # Avalonia Performance & Diagnostics
 
-Version labels follow `avalonia-versions`: **(12.0+)**, **(12.1+)**, **(11.x)**, no label = 11.3/12.0/12.1. For publish steps (RIDs, single file, installers) see `avalonia-deployment`; this skill covers only the performance-relevant flags.
+Version labels follow `avalonia-versions`: **(12.0+)**, **(12.1+)**, **(11.x)**, no label = 11.3/12.0/12.1/12.2. For publish steps (RIDs, single file, installers) see `avalonia-deployment`; this skill covers only the performance-relevant flags.
 
 ## Workflow
 

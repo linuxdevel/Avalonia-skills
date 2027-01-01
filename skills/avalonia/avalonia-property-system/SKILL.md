@@ -39,6 +39,23 @@ public static readonly StyledProperty<IBrush?> BackgroundProperty =
     Border.BackgroundProperty.AddOwner<MyPanel>();
 ```
 
+### Generated properties (12.2+)
+
+A source generator writes the registration and the accessors. The class and the property must be `partial`, which needs C# 13 or later.
+
+```csharp
+public partial class MyPanel : Panel
+{
+    [GeneratedStyledProperty(DefaultValue = 8.0)]
+    public partial double Gap { get; set; }          // generates GapProperty
+
+    [GeneratedAttachedProperty(DefaultValue = 1)]
+    public static partial int GetSpan(Control element);
+}
+```
+
+Related: `[GeneratedDirectProperty]`. Options include `DefaultBindingMode`, `Inherits`, `CoerceMethodName`, `ValidateMethodName` and `AddOwnerFrom`. In older versions, write the registration by hand as shown above.
+
 ## DirectProperty
 
 Use for properties that back observable collections, streams, or are performance-sensitive:

@@ -137,7 +137,7 @@ var next = fm.FindNextElement(NavigationDirection.Next);         // IInputElemen
 var first = fm.FindFirstFocusableElement();
 var last  = fm.FindLastFocusableElement();
 ```
-(11.x) `KeyboardNavigationHandler.GetNext` — removed in 12.
+(11.x) Use `KeyboardNavigationHandler.GetNext` (removed in 12), or call `Focus()` on the target control.
 
 **(12.0+) Cancellable focus** — `GettingFocus` / `LosingFocus` use `FocusChangingEventArgs`:
 ```csharp
@@ -146,6 +146,8 @@ myBox.LosingFocus += (s, e) =>
     if (!IsValid()) e.TryCancel();            // or e.TrySetNewFocusedElement(otherControl)
 };
 ```
+**(11.x)** A focus change cannot be cancelled. Call `Focus()` again after `LostFocus`.
+
 `GotFocus` / `LostFocus` use **(12.0+)** `FocusChangedEventArgs` (`OldFocusedElement`, `NewFocusedElement`, `NavigationMethod`, `KeyModifiers`); **(11.x)** `GotFocusEventArgs`.
 
 Pseudoclasses for styling:

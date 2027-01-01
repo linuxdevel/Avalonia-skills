@@ -8,11 +8,11 @@ to render Avalonia variant XAML to PNG via Avalonia.Headless + Skia.
 Idempotent — safe to re-run. Skips if the project already exists with a valid csproj.
 
 Usage:
-    python3 scaffold_host.py [--root <project_root>] [--avalonia-version 12.1.4]
+    python3 scaffold_host.py [--root <project_root>] [--avalonia-version 12.2.2]
                              [--target-framework net10.0] [--force]
 
 Version handling:
-  - Default Avalonia is 12.1.4 on net10.0 (net8.0 also works with Avalonia 12).
+  - Default Avalonia is 12.2.2 on net10.0 (net8.0 also works with Avalonia 12).
   - Avalonia 12.x: adds Avalonia.HarfBuzz and calls UseHarfBuzz() after UseSkia()
     (required by 12 when UseSkia() is explicit), and uses WindowDecorations.
   - Avalonia 11.x (e.g. --avalonia-version 11.3.22): defaults to net8.0, no HarfBuzz
@@ -26,7 +26,7 @@ import sys
 import textwrap
 from pathlib import Path
 
-DEFAULT_AVALONIA_VERSION = "12.1.4"
+DEFAULT_AVALONIA_VERSION = "12.2.2"
 DEFAULT_TFM_12 = "net10.0"
 DEFAULT_TFM_11 = "net8.0"
 

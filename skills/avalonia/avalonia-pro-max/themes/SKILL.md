@@ -22,18 +22,18 @@ description: Use when choosing or configuring a theme library for an Avalonia ap
 
 ---
 
-## Avalonia Version Compatibility (verified on nuget.org, 2026-10-22)
+## Avalonia Version Compatibility (verified on nuget.org, 2026-10-22; entries with min 12.2.0 added 2027-01-01)
 
 Third-party themes version independently of Avalonia. Pick the package line that matches the project's Avalonia version (see `avalonia-versions`). "Min Avalonia" is the lowest Avalonia the package's nuspec declares (a NuGet minimum, not an exact pin). Do not mix a 11.x-line theme with a 12.x app or the reverse.
 
-| Package (NuGet id) | Avalonia 11.3 | Avalonia 12.0 / 12.1 |
+| Package (NuGet id) | Avalonia 11.3 | Avalonia 12.x |
 |---|---|---|
 | `FluentAvaloniaUI` | 2.5.1 (min Avalonia 11.3.12) | 3.0.0 (min 12.0.0) · 3.1.0 (min 12.1.0) |
 | `SukiUI` | 6.1.1 (min 11.3.14) | 7.0.1 (min 12.0.3). Stable 7.x on nuget is 7.0.1; later 7.0.2 builds are nightly only |
-| `Semi.Avalonia` | 11.3.22 (min 11.3.22) | 12.0.0 / 12.0.1 / 12.0.3 / 12.1.0 / 12.1.0.1 (12.1.0.1: min 12.1.0) |
+| `Semi.Avalonia` | 11.3.22 (min 11.3.22) | 12.0.0 / 12.0.1 / 12.0.3 / 12.1.0 / 12.1.0.1 (12.1.0.1: min 12.1.0) · 12.2.0 (min 12.2.0) |
 | `Irihi.Ursa` | 1.15.1 (min 11.3.7) | 2.0.0 to 2.2.0 published (2.2.0: min 12.0.2; earlier 2.x minimums not checked) |
 | `Irihi.Ursa.Themes.Semi` (Ursa + Semi bridge) | not checked | 2.2.0 (needs Irihi.Ursa 2.2.0, Semi.Avalonia 12.0.1+, Avalonia 12.0.2+) |
-| `Material.Avalonia` | up to 3.14.2 (min Avalonia 11.1.0) | 3.15.0 / 3.15.1 / 3.18.0 / 3.19.0 (min 12.0.0; intermediate versions not checked) · 3.20.0 / 3.21.0 (min 12.1.1) |
+| `Material.Avalonia` | up to 3.14.2 (min Avalonia 11.1.0) | 3.15.0 / 3.15.1 / 3.18.0 / 3.19.0 (min 12.0.0; intermediate versions not checked) · 3.20.0 / 3.21.0 (min 12.1.1) · 3.22.1 (min 12.2.0) |
 | `ShadUI` | none (0.x line starts at Avalonia 12) | 0.2.0 (min 12.0.2) · 0.2.4 (min 12.1.0, net10.0/net9.0 targets) |
 
 Notes:
@@ -69,6 +69,20 @@ Always start here unless you have a strong reason. Ships with Avalonia, no extra
 ```
 
 Pair with `RequestedThemeVariant="Default"` to follow OS.
+
+### Fluent 2 (12.2+)
+
+New project templates use this theme. Older versions must use `FluentTheme`. Do not load both themes.
+
+```sh
+dotnet add package Avalonia.Themes.Fluent2   # same version as the Avalonia package
+```
+
+```xml
+<Application.Styles>
+  <Fluent2Theme/>
+</Application.Styles>
+```
 
 Customize the FluentTheme accent through its palettes (Avalonia 11.3 and 12.x):
 

@@ -116,7 +116,7 @@ window.MouseDown(new Point(100, 50), MouseButton.Left);
 window.MouseMove(new Point(150, 50));
 window.MouseUp(new Point(150, 50), MouseButton.Left);
 
-// DPI / render scaling (12.0+)
+// DPI / render scaling (12.0+; no equivalent in 11.x)
 window.SetRenderScaling(2.0);
 ```
 

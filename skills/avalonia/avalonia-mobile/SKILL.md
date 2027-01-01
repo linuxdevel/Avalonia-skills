@@ -8,7 +8,7 @@ App-level concerns only. Packaging, signing, APK/IPA publishing: see `avalonia-d
 
 ## Requirements
 
-| | 11.x | 12.0 / 12.1 |
+| | 11.x | 12.0 / 12.1 / 12.2 |
 |---|---|---|
 | TFM | `net*-android` / `net*-ios` (pre-net10) | **`net10.0-android` / `net10.0-ios`** (net10.0 required) |
 | Mac Catalyst | no | (12.0+) `net10.0-maccatalyst` via `Avalonia.iOS` package |
@@ -160,6 +160,16 @@ var occluded = pane.OccludedRect;   // current keyboard bounds
 - `Closed` also means "keyboard floating / overlay and not part of insets".
 - To request showing the keyboard: `TextInputMethodClient.ShowInputPanel` was **removed in 12**; the client now raises `InputPaneActivationRequested` (`EventHandler`) and the platform decides. Don't call a show method yourself — focus a `TextBox`.
 
+### Automatic adjustment — `InputPaneAwareDecorator` (12.2+)
+
+Put the page content in this decorator instead of handling `StateChanged` yourself. In earlier versions, use the code above.
+
+```xml
+<InputPaneAwareDecorator Behavior="Resize">  <!-- None, Pan (move the content) or Resize -->
+    <ScrollViewer><!-- form --></ScrollViewer>
+</InputPaneAwareDecorator>
+```
+
 ## Back button
 
 ```csharp
@@ -204,7 +214,7 @@ this.PerformFeedback(FeedbackAction.Click);                  // extension on Inp
 ```xml
 <Button PlatformFeedback.FeedbackType="Auto" />
 ```
-Namespace `Avalonia.Controls`. Implemented on Android and iOS. `FeedbackAction` cannot be constructed by apps (internal constructor). Not available in 12.0/11.x.
+Namespace `Avalonia.Controls`. Implemented on Android and iOS. `FeedbackAction` cannot be constructed by apps (internal constructor). Not available in 12.0/11.x. There, call the native API in the platform project: `View.PerformHapticFeedback` on Android or `UIImpactFeedbackGenerator` on iOS.
 
 ## System theme (12.1+ on Android)
 

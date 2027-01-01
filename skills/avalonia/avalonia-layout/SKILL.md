@@ -18,6 +18,7 @@ Avalonia layout uses a two-pass measure/arrange system. Every control has `Margi
 | `DockPanel` | Docked to edges + fill center | App shell, menu+content+statusbar |
 | `Canvas` | Absolute x/y positions | Drawing surfaces, overlays, diagrams |
 | `UniformGrid` | Equal-size cells, auto rows/cols | Grids of same-size items |
+| `FlexPanel` **(12.2+)** | Along one axis, with grow, shrink and wrap (CSS flexbox) | Toolbars and card rows that share free space; in older versions use `Grid` or `WrapPanel` |
 | `RelativePanel` | Relative to siblings or panel | Adaptive layouts, dynamic alignment |
 
 ## Grid
@@ -283,7 +284,8 @@ this.GetObservable(BoundsProperty)
 ```
 
 ## Version Notes
-- Layout panels/Grid/StackPanel APIs are unchanged between 11.3 and 12.x.
+- `Grid`, `StackPanel`, `DockPanel` and `Canvas` APIs are unchanged between 11.3 and 12.2.
+- **(12.2+)** `FlexPanel` and three new `WrapPanel.ItemsAlignment` values. See `avalonia-controls/layout`.
 - **(12.0+)** Layoutable `Thickness` properties (`Margin`, `Padding`, ...) reject NaN/infinite values. `TextBlock` no longer rounds its size when `UseLayoutRounding=false`.
 - **(12.0+)** `LayoutManager` class removed (→ `ILayoutManager`); `ILayoutRoot` removed. Don't cast the root visual to `TopLevel` — use `TopLevel.GetTopLevel(visual)`.
 - **(12.0+)** `Layoutable.GetMaxSizeFromConstraint` is protected (override in custom panels/controls).

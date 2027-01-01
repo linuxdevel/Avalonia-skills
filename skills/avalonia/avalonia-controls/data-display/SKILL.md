@@ -314,7 +314,7 @@ Displays one item at a time with animated transitions. Useful for image gallerie
 | `SelectedIndex` | `int` | TwoWay |
 | `SelectedItem` | `object` | TwoWay |
 | `PageTransition` | `IPageTransition` | Animation between items |
-| `IsSwipeEnabled` | `bool` | Swipe between items **(12.0+)**; also accepts mouse input |
+| `IsSwipeEnabled` | `bool` | Swipe between items **(12.0+)**; also accepts mouse input. **(11.x)** Call `Next()` / `Previous()` from your own gesture handler |
 | `WrapSelection` | `bool` | Wrap from last to first and back **(12.0+)** |
 | `ViewportFraction` | `double` | Fraction of viewport per item; `<1` shows neighbours **(12.0+)** |
 | `Next()` / `Previous()` | methods | Programmatic navigation |

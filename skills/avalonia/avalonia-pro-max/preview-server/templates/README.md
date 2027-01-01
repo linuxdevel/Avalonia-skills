@@ -30,7 +30,7 @@ xmlns="https://github.com/avaloniaui"
 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 ```
 
-The host defaults to Avalonia 12.1.4 (`scaffold_host.py --avalonia-version`). Pick theme package versions that match it (see `avalonia-pro-max/themes` compatibility table).
+The host defaults to Avalonia 12.2.2 (`scaffold_host.py --avalonia-version`). Pick theme package versions that match it (see `avalonia-pro-max/themes` compatibility table).
 
 Add more (with `packages.txt` entries) as needed:
 ```

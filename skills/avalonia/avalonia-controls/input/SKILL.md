@@ -270,6 +270,8 @@ calendar.BlackoutDates.Add(new CalendarDateRange(DateTime.Today.AddDays(1), Date
 
 ---
 
+**(12.2+)** `IsWeekNumberVisible="True"` on `Calendar` and `CalendarDatePicker` shows week numbers. Older versions have no equivalent property.
+
 ## DatePicker
 
 | Property | Type | Notes |
