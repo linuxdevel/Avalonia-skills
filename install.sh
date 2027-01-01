@@ -85,37 +85,64 @@ done
 
 header "Avalonia Skills Installer"
 
+# Replaces "$2" with the complete directory "$1". The old copy is removed only
+# after the new copy exists, so a failed download never deletes an installed copy.
+replace_directory() {
+    local new_dir="$1" dest="$2"
+    rm -rf "${dest}"
+    mv "${new_dir}" "${dest}"
+}
+
 download_skills() {
     local dest="$1"
 
-    # If we're running from a pipe (curl | sh), we need to download
-    # If we're running from the repo directory, we can copy directly
-    local script_dir
-    script_dir="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || echo "")"
+    # BASH_SOURCE[0] names an existing file only when the script runs from disk.
+    # With "curl | bash" it does not, and the script must download the skills
+    # instead of using whatever is in the user's current directory.
+    local script_file="${BASH_SOURCE[0]:-}" script_dir=""
+    if [[ -n "$script_file" && -f "$script_file" ]]; then
+        script_dir="$(cd "$(dirname "$script_file")" && pwd)"
+    fi
+
+    STAGING_DIR="$(mktemp -d "${dest}.new.XXXXXX")"
+    trap 'rm -rf "${STAGING_DIR}"' EXIT
+    local new_copy="${STAGING_DIR}/avalonia-skills"
 
     if [[ -n "$script_dir" && -d "$script_dir/skills/avalonia" ]]; then
+        if [[ "$script_dir" -ef "$dest" ]]; then
+            info "The installer runs from the installed copy. Only the symlinks are updated."
+            return
+        fi
         info "Using local skills from: $script_dir/skills/avalonia"
-        rm -rf "${dest}/skills"
-        mkdir -p "${dest}/skills"
-        cp -r "$script_dir/skills/avalonia" "${dest}/skills/${SKILL_NAME}"
+        mkdir -p "${new_copy}/skills"
+        cp -r "$script_dir/skills/avalonia" "${new_copy}/skills/${SKILL_NAME}"
+        replace_directory "${new_copy}" "${dest}"
     elif command -v git &>/dev/null; then
         if [[ -d "${dest}/.git" ]]; then
             info "Updating existing git clone..."
-            git -C "${dest}" pull --ff-only
-        else
-            info "Cloning from ${REPO_URL}..."
-            rm -rf "${dest}"
-            git clone --depth=1 "${REPO_URL}" "${dest}"
+            if git -C "${dest}" pull --ff-only; then
+                return
+            fi
+            warn "Could not update the existing clone. Downloading a new clone."
         fi
+        info "Cloning from ${REPO_URL}..."
+        git clone --depth=1 "${REPO_URL}" "${new_copy}"
+        if [[ -d "${dest}/.git" ]]; then
+            # The clone may contain changes that the user made, so keep it.
+            local backup
+            backup="${dest}.backup.$(date +%Y%m%d%H%M%S)"
+            warn "Keeping the previous clone at ${backup}"
+            mv "${dest}" "${backup}"
+        fi
+        replace_directory "${new_copy}" "${dest}"
     elif command -v curl &>/dev/null; then
         info "Downloading archive from ${REPO_URL}..."
-        local tmp
-        tmp="$(mktemp -d)"
-        curl -LsSf "${REPO_URL}/archive/refs/heads/main.tar.gz" -o "${tmp}/avalonia-skills.tar.gz"
-        tar -xzf "${tmp}/avalonia-skills.tar.gz" -C "${tmp}"
-        rm -rf "${dest}"
-        mv "${tmp}/Avalonia-Skills-main" "${dest}"
-        rm -rf "${tmp}"
+        curl -LsSf "${REPO_URL}/archive/refs/heads/main.tar.gz" -o "${STAGING_DIR}/archive.tar.gz"
+        mkdir -p "${new_copy}"
+        # GitHub names the top-level folder after the repository and branch.
+        # --strip-components=1 makes the script independent of that name.
+        tar -xzf "${STAGING_DIR}/archive.tar.gz" -C "${new_copy}" --strip-components=1
+        replace_directory "${new_copy}" "${dest}"
     else
         error "Neither git nor curl is available. Please install git or curl."
         exit 1

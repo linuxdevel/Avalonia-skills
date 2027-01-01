@@ -35,6 +35,7 @@ using CommunityToolkit.Mvvm.Input;
 public partial class MainViewModel : ObservableObject
 {
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SaveCommand))]   // CanSave reads Name
     private string _name = "";
 
     [ObservableProperty]
@@ -164,8 +165,13 @@ public partial class MainViewModel : ObservableObject
 ## Design-Time DataContext
 
 ```xml
-<Window xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        d:DataContext="{d:DesignInstance vm:MainViewModel, IsDesignTimeCreatable=True}">
+<Window xmlns:vm="using:MyApp.ViewModels"
+        x:DataType="vm:MainViewModel">
+    <!-- Used only by the previewer. The type needs a parameterless constructor. -->
+    <Design.DataContext>
+        <vm:MainViewModel/>
+    </Design.DataContext>
+</Window>
 ```
 
 ## ObservableCollection for Lists

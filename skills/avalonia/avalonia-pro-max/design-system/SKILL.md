@@ -28,6 +28,7 @@ A design system in Avalonia is a set of **named resources** (colors, brushes, fo
   <Color x:Key="Slate50">#F8FAFC</Color>
   <Color x:Key="Slate100">#F1F5F9</Color>
   <Color x:Key="Slate200">#E2E8F0</Color>
+  <Color x:Key="Slate400">#94A3B8</Color>
   <Color x:Key="Slate500">#64748B</Color>
   <Color x:Key="Slate700">#334155</Color>
   <Color x:Key="Slate900">#0F172A</Color>
@@ -87,13 +88,13 @@ A design system in Avalonia is a set of **named resources** (colors, brushes, fo
 
       <SolidColorBrush x:Key="TextPrimaryBrush"   Color="{StaticResource Slate50}"/>
       <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource Slate200}"/>
-      <SolidColorBrush x:Key="TextMutedBrush"     Color="{StaticResource Slate500}"/>
+      <SolidColorBrush x:Key="TextMutedBrush"     Color="{StaticResource Slate400}"/>
       <SolidColorBrush x:Key="TextOnAccentBrush"  Color="#FFFFFF"/>
 
       <SolidColorBrush x:Key="BorderBrush"       Color="#1E293B"/>
       <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource Slate700}"/>
 
-      <SolidColorBrush x:Key="AccentBrush"  Color="{StaticResource Blue500}"/>
+      <SolidColorBrush x:Key="AccentBrush"  Color="{StaticResource Blue600}"/>  <!-- Blue500 has only 3.68:1 with white text -->
       <SolidColorBrush x:Key="DangerBrush"  Color="#F87171"/>
       <SolidColorBrush x:Key="SuccessBrush" Color="#4ADE80"/>
       <SolidColorBrush x:Key="WarningBrush" Color="#FBBF24"/>

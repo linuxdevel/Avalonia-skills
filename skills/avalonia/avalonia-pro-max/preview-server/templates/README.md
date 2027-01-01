@@ -8,7 +8,7 @@ Copy this folder to `.preview/variants/<N>/` and edit the four files. The render
 - **`Resources.axaml`** — token dictionary (semantic colors, spacing, radius). MUST be a `<ResourceDictionary>` root with optional `<ResourceDictionary.ThemeDictionaries>` for Light/Dark.
 - **`Styles.axaml`** — component styles (Button classes, Card class, etc.). MUST be a `<Styles>` root.
 - **`PreviewScene.axaml`** — the actual screen to render. MUST be a `<UserControl>` (or any `Control` root). The host wraps it in a `<Window>` of the requested viewport size.
-- **`packages.txt`** *(optional)* — extra NuGet refs needed by this variant, one per line, format `Name` or `Name:Version`. Lines starting with `#` are ignored. Examples:
+- **`packages.txt`** *(optional)* — extra NuGet refs needed by this variant, one per line, format `Name` or `Name:Version`. Text after `#` is ignored. Examples:
   ```
   FluentAvaloniaUI:3.1.0   # 3.x = Avalonia 12; use 2.5.1 with Avalonia 11.3
   Lucide.Avalonia
@@ -35,7 +35,6 @@ The host defaults to Avalonia 12.1.4 (`scaffold_host.py --avalonia-version`). Pi
 Add more (with `packages.txt` entries) as needed:
 ```
 xmlns:ui="using:FluentAvalonia.UI.Controls"        <!-- needs FluentAvaloniaUI -->
-xmlns:lucide="using:Lucide.Avalonia"               <!-- needs Lucide.Avalonia -->
 xmlns:semi="https://irihi.tech/semi"               <!-- needs Semi.Avalonia -->
 xmlns:suki="clr-namespace:SukiUI.Controls;assembly=SukiUI"  <!-- needs SukiUI -->
 ```

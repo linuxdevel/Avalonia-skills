@@ -53,12 +53,11 @@ Options:
 
 ## macOS
 ```bash
-# Publish
-dotnet publish -r osx-arm64 -c Release --self-contained true
+# Dotnet.Bundle is an MSBuild package, not a .NET tool. Add it to the project:
+dotnet add package Dotnet.Bundle
 
-# Bundle as .app using dotnet-bundle tool:
-dotnet tool install --global Dotnet.Bundle
-dotnet msbundle -r osx-arm64 /p:CFBundleVersion=1.0.0
+# Publish and create the .app bundle in the publish folder:
+dotnet msbuild -t:BundleApp -p:RuntimeIdentifier=osx-arm64 -p:Configuration=Release -p:SelfContained=true -p:CFBundleVersion=1.0.0
 ```
 `Info.plist` properties in `.csproj`:
 ```xml
@@ -156,7 +155,7 @@ Watch for reflection in converters, ViewLocator. Compiled bindings (default ON i
 |---|---|---|
 | PupNet Deploy | GitHub: kuiperzone/PupNet-Deploy | Cross-platform deployment: AppImage, Flatpak, deb, rpm, MSIX, zip |
 | dotnet-deb | `dotnet-deb` tool | Generate Debian `.deb` packages |
-| Dotnet.Bundle | `Dotnet.Bundle` tool | macOS `.app` bundle + DMG creation |
+| Dotnet.Bundle | `Dotnet.Bundle` package | macOS `.app` bundle (MSBuild target `BundleApp`) |
 | macOS.SparkleUpdater.Avalonia | GitHub: Deadpikle/macOS.SparkleUpdater.Avalonia | Sparkle auto-update integration for macOS |
 
 ### PupNet Quick Start

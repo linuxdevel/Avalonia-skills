@@ -1,6 +1,6 @@
 ---
 name: avalonia-services
-description: Use when accessing Avalonia platform services via TopLevel: clipboard read/write, file/folder/save dialogs via StorageProvider, URI/file launching via Launcher, screen and window info, focus manager, platform feedback (12.1+), in-app notifications via WindowNotificationManager, or IME input method access.
+description: "Use when accessing Avalonia platform services via TopLevel: clipboard read/write, file/folder/save dialogs via StorageProvider, URI/file launching via Launcher, screen and window info, focus manager, platform feedback (12.1+), in-app notifications via WindowNotificationManager, or IME input method access."
 ---
 # Avalonia Platform Services
 
@@ -193,7 +193,7 @@ Haptic/sound feedback on Android and iOS, configurable via the `PlatformFeedback
 
 ## In-App Notifications
 
-Requires NuGet: `Avalonia.Controls.Notifications`
+Part of the core `Avalonia` package (namespace `Avalonia.Controls.Notifications`). No extra package is needed.
 
 ```csharp
 using Avalonia.Controls.Notifications;
@@ -227,10 +227,7 @@ _notifications?.Show(new Notification(
 
 ## Input Method (IME)
 
-```csharp
-var inputMethod = TopLevel.GetTopLevel(this)?.InputMethod;
-inputMethod?.SetCursorRect(new Rect(x, y, 0, lineHeight));
-```
+`TextBox` supports input method editors (IME) without extra code. `TopLevel` has no `InputMethod` property. A custom text control must handle `InputElement.TextInputMethodClientRequestedEvent` and set `e.Client` to its own `TextInputMethodClient` (namespace `Avalonia.Input.TextInput`), which reports the cursor rectangle.
 
 ## Insider Info: TopLevel Properties Summary
 
@@ -241,18 +238,18 @@ inputMethod?.SetCursorRect(new Rect(x, y, 0, lineHeight));
 | `Launcher` | `ILauncher?` | Open URIs and files |
 | `Screens` | `IScreens?` | Screen geometry/DPI |
 | `FocusManager` | `IFocusManager?` | Focus control |
-| `InputMethod` | `IInputMethod?` | IME cursor position |
-| `PlatformSettings` (11.x) / `GetPlatformSettings()` (12.0+) | `IPlatformSettings?` | OS theme, animation prefs |
+| `PlatformSettings` (11.x) / `GetPlatformSettings()` (12.0+) | `IPlatformSettings?` | OS theme, accent colors, contrast preference |
 | `RendererDiagnostics` | `RendererDiagnostics` | FPS overlay, dirty rects |
 
-Platform settings (dark mode, animations):
+Platform settings (dark mode, high contrast):
 ```csharp
 // (12.0+) extension method on Visual
 var settings = this.GetPlatformSettings();
 // (11.x) TopLevel.GetTopLevel(this)?.PlatformSettings
 var isDark = settings?.GetColorValues().ThemeVariant == PlatformThemeVariant.Dark;
-var reduceMotion = settings?.GetColorValues().ContrastPreference == ColorContrastPreference.High;
+var isHighContrast = settings?.GetColorValues().ContrastPreference == ColorContrastPreference.High;
 ```
+Avalonia has no API for the reduced-motion setting of the operating system. Use an app setting (see `avalonia-pro-max/motion`) or call the native platform API.
 
 ## Community Dialog & Notification Libraries
 
@@ -260,7 +257,7 @@ The built-in `StorageProvider` handles file dialogs. For richer dialogs and noti
 
 | Library | NuGet | Purpose |
 |---|---|---|
-| MessageBox.Avalonia | `MsgBox.Avalonia` | Simple message box dialogs (missing from Avalonia core) |
+| MessageBox.Avalonia | `MessageBox.Avalonia` | Simple message box dialogs (missing from Avalonia core) |
 | DialogHost.Avalonia | `DialogHost.Avalonia` | Material-style async overlay dialogs |
 | Movere | GitHub: jp2masa/Movere | Managed dialog service with MVVM support |
 | JamSoft.AvaloniaUI.Dialogs | `JamSoft.AvaloniaUI.Dialogs` | MVVM dialog service + Wizard control |

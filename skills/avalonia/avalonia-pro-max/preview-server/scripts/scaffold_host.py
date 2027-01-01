@@ -72,11 +72,7 @@ APP_AXAML = """\
              x:Class="AvaloniaPreviewHost.App"
              RequestedThemeVariant="Default">
 
-  <Application.Styles>
-    <FluentTheme />
-    <StyleInclude Source="avares://AvaloniaPreviewHost/Variant/Styles.axaml" />
-  </Application.Styles>
-
+  <!-- Resources must come first: Styles.axaml can use them with StaticResource. -->
   <Application.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -84,6 +80,11 @@ APP_AXAML = """\
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://AvaloniaPreviewHost/Variant/Styles.axaml" />
+  </Application.Styles>
 
 </Application>
 """
@@ -225,8 +226,7 @@ PLACEHOLDER_STYLES = """\
 
 PLACEHOLDER_SCENE = """\
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="AvaloniaPreviewHost.PlaceholderScene">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <TextBlock Text="No variant loaded"
              HorizontalAlignment="Center"
              VerticalAlignment="Center"/>
@@ -257,6 +257,7 @@ def render_program(version: str) -> str:
 
 
 def main() -> int:
+    sys.stdout.reconfigure(errors="replace")
     parser = argparse.ArgumentParser(description="Scaffold the Avalonia preview host project.")
     parser.add_argument("--root", default=".", help="Project root (defaults to cwd)")
     parser.add_argument("--avalonia-version", default=DEFAULT_AVALONIA_VERSION)
@@ -291,7 +292,7 @@ def main() -> int:
         host / "Variant" / "PreviewScene.axaml":  PLACEHOLDER_SCENE,
     }
     for path, content in files.items():
-        path.write_text(content)
+        path.write_text(content, encoding="utf-8")
         print(f"  wrote {path.relative_to(root)}")
 
     _ensure_gitignore(root)
@@ -305,13 +306,13 @@ def _ensure_gitignore(root: Path) -> None:
     gi = root / ".gitignore"
     line = ".preview/"
     if gi.exists():
-        existing = gi.read_text().splitlines()
+        existing = gi.read_text(encoding="utf-8").splitlines()
         if line not in existing and ".preview" not in existing:
-            with gi.open("a") as f:
+            with gi.open("a", encoding="utf-8") as f:
                 f.write(f"\n{line}\n")
             print(f"  appended {line} to .gitignore")
     else:
-        gi.write_text(f"{line}\n")
+        gi.write_text(f"{line}\n", encoding="utf-8")
         print("  created .gitignore with .preview/")
 
 

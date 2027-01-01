@@ -91,16 +91,20 @@ Keeps columns at equal widths across separate Grids:
 
 ```xml
 <StackPanel Grid.IsSharedSizeScope="True">
-    <Grid ColumnDefinitions="Auto,*">
-        <TextBlock Grid.Column="0"
-                   Text="First Name:"
-                   SharedSizeGroup="Labels"/>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" SharedSizeGroup="Labels"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Text="First Name:"/>
         <TextBox Grid.Column="1"/>
     </Grid>
-    <Grid ColumnDefinitions="Auto,*">
-        <TextBlock Grid.Column="0"
-                   Text="Email Address:"
-                   SharedSizeGroup="Labels"/>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" SharedSizeGroup="Labels"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Text="Email Address:"/>
         <TextBox Grid.Column="1"/>
     </Grid>
 </StackPanel>
@@ -250,8 +254,10 @@ For logic that styles can't express, react to `Bounds` changes in code:
 
 ```csharp
 // In code-behind
+using Avalonia.Reactive;   // AnonymousObserver<T>
+
 this.GetObservable(BoundsProperty)
-    .Subscribe(bounds =>
+    .Subscribe(new AnonymousObserver<Rect>(bounds =>
     {
         if (bounds.Width < 600)
         {
@@ -262,7 +268,7 @@ this.GetObservable(BoundsProperty)
         {
             mainGrid.ColumnDefinitions = new ColumnDefinitions("*,*");
         }
-    });
+    }));
 ```
 
 ### ScrollViewer for Overflow

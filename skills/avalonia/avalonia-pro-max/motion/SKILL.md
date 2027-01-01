@@ -182,12 +182,14 @@ Built-in transitions: `CrossFade`, `PageSlide` (with `Direction` and `Orientatio
 
 ### FluentAvalonia Frame
 
+`FluentAvaloniaUI` 3.x names (Avalonia 12). **(11.x)** In 2.x, remove the `FA` prefix.
+
 ```csharp
 ContentFrame.Navigate(typeof(DashboardPage),
     null,
-    new SlideNavigationTransitionInfo
+    new FASlideNavigationTransitionInfo
     {
-        Effect = SlideNavigationTransitionEffect.FromRight
+        Effect = FASlideNavigationTransitionEffect.FromRight
     });
 ```
 
@@ -226,7 +228,7 @@ Avalonia doesn't have built-in list-item stagger. Two approaches:
 
 ## Reduced Motion
 
-Avalonia exposes the OS preference via `RendererDiagnostics`-ish APIs and platform-specific settings. Pragmatic approach: expose a `ReducedMotion` setting in your app and bind transition durations to it.
+Avalonia has no API that reports the reduced-motion setting of the operating system. Pragmatic approach: expose a `ReducedMotion` setting in your app and bind transition durations to it.
 
 ```csharp
 public class MotionSettings : INotifyPropertyChanged

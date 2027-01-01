@@ -47,7 +47,7 @@ Opacity shorthand: `Opacity="0.5"` on any control (applies to whole subtree).
 ## Transforms
 
 ```xml
-<Rectangle RenderTransform="rotate(45)" Width="100" Height="100"/>
+<Rectangle RenderTransform="rotate(45deg)" Width="100" Height="100"/>
 ```
 
 ```xml
@@ -65,7 +65,7 @@ Opacity shorthand: `Opacity="0.5"` on any control (applies to whole subtree).
 
 `RenderTransformOrigin="0.5,0.5"` — pivot point (0–1 relative to control bounds).
 
-String shorthand syntax: `rotate(deg)`, `scale(x,y)`, `translate(x,y)`, `skew(x,y)`, `matrix(a,b,c,d,e,f)`.
+String shorthand syntax: `rotate(45deg)`, `scale(1.5,1.5)`, `translate(20px,10px)`, `skew(10deg,0deg)`, `matrix(a,b,c,d,e,f)`. Every nonzero angle needs a unit (`deg`, `rad`, `grad` or `turn`), and every nonzero `translate` value needs `px`.
 
 ## Geometry / Shapes
 
@@ -136,10 +136,10 @@ Format: `offsetX offsetY blur spread color [inset]`
         <Style.Animations>
             <Animation Duration="0:0:1" IterationCount="INFINITE" PlaybackDirection="Normal">
                 <KeyFrame Cue="0%">
-                    <Setter Property="RenderTransform" Value="rotate(0)"/>
+                    <Setter Property="RenderTransform" Value="rotate(0deg)"/>
                 </KeyFrame>
                 <KeyFrame Cue="100%">
-                    <Setter Property="RenderTransform" Value="rotate(360)"/>
+                    <Setter Property="RenderTransform" Value="rotate(360deg)"/>
                 </KeyFrame>
             </Animation>
         </Style.Animations>
@@ -282,31 +282,30 @@ Composite:
 
 | Library | NuGet | Purpose |
 |---|---|---|
-| Svg.Skia | `Svg.Skia` | SVG rendering in Avalonia via Skia |
+| Svg.Skia | `Svg.Controls.Skia.Avalonia` | SVG rendering in Avalonia via Skia |
 | LiveCharts2 | `LiveChartsCore.SkiaSharpView.Avalonia` | Animated, interactive charts and gauges |
 | ScottPlot | `ScottPlot.Avalonia` | Fast data plotting |
 | OxyPlot | `OxyPlot.Avalonia` | Scientific plotting |
 | PanAndZoom | `PanAndZoom` | Pan/zoom container with Skia backend |
 | Aura3D | GitHub: CeSun/Aura3D | Lightweight 3D rendering control |
-| GoDiagram | `Northwoods.GoAvalonia` | Interactive diagram/graph control |
 | AvaloniaGraphControl | `AvaloniaGraphControl` | Auto-layout graph panel (Microsoft MSAGL) |
 | Core2D | GitHub: wieslawsoltes/Core2D | 2D diagram editor library |
 
 ### SVG in Avalonia
 ```xml
-<!-- NuGet: Svg.Skia -->
-<Image>
+<!-- NuGet: Svg.Controls.Skia.Avalonia -->
+<Image xmlns:svg="using:Avalonia.Svg.Skia">
     <Image.Source>
         <svg:SvgImage Source="avares://MyApp/Assets/icon.svg"/>
     </Image.Source>
 </Image>
 ```
-Or use `SvgImage` control directly from `Svg.Skia.Avalonia` package.
+Or use the `svg:Svg` control from the same package: `<svg:Svg Path="avares://MyApp/Assets/icon.svg"/>`.
 
 ## Common Mistakes
 
 - **Transitions only fire on property changes** — not on initial value set; hardcoded initial value + Transition won't animate on load
-- **`RenderTransform="rotate(45)"` string syntax** — no spaces inside parentheses; `rotate( 45 )` fails
+- **Missing unit in a transform string** — `rotate(45)` and `translate(20,10)` throw `FormatException`; write `rotate(45deg)` and `translate(20px,10px)`
 - **`BoxShadow` only on `Border`** — not on arbitrary controls like `Grid` or `StackPanel`
 - **Hidden control, animation frozen (12.0+)** — set `PlaybackBehavior="Always"`
 - **Animation `Cue` must be percent string** — `"0%"` and `"100%"`, not `0` or `1.0`

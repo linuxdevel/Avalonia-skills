@@ -55,7 +55,7 @@ The scratch project is a bare Avalonia console app referencing:
 - `Avalonia.Headless`
 - `Avalonia.Skia` + `Avalonia.HarfBuzz` (12.x: `UseSkia()` must be followed by `UseHarfBuzz()`, otherwise startup throws "No text shaping system configured")
 
-Optional packages added per variant if it uses them: `FluentAvaloniaUI`, `SukiUI`, `Semi.Avalonia`, `Material.Avalonia`, `Lucide.Avalonia`, `Material.Icons.Avalonia`, `Svg.Skia`.
+Optional packages added per variant if it uses them: `FluentAvaloniaUI`, `SukiUI`, `Semi.Avalonia`, `Material.Avalonia`, `Lucide.Avalonia`, `Material.Icons.Avalonia`, `Svg.Controls.Skia.Avalonia`.
 
 ## Variant generation rules
 
@@ -80,6 +80,8 @@ Reference the `design-system`, `themes`, and `components` sub-skills for the act
 
 ## Workflow for the agent
 
+In the commands below, replace `<skill-dir>` with the absolute path of the folder that contains this `SKILL.md`, and `<project-root>` with the absolute path of the user's project. The scripts are part of the installed skill, not of the user's project.
+
 ### Step 1 — Confirm scope
 
 Before generating variants, confirm with the user:
@@ -94,10 +96,10 @@ Skip if the user has already given enough detail.
 ### Step 2 — Scaffold the preview host (once per project)
 
 ```bash
-python3 skills/avalonia/avalonia-pro-max/preview-server/scripts/scaffold_host.py
+python3 "<skill-dir>/scripts/scaffold_host.py" --root "<project-root>"
 ```
 
-Creates `.preview/AvaloniaPreviewHost/` if missing. Idempotent.
+Creates `.preview/AvaloniaPreviewHost/` if missing. An existing host is not changed; pass `--force` to write it again after you update this skill.
 
 ### Step 3 — Write the 3 variants
 
@@ -117,7 +119,7 @@ The render script will inject `Resources.axaml` + `Styles.axaml` into the host A
 ### Step 4 — Render to PNG
 
 ```bash
-python3 skills/avalonia/avalonia-pro-max/preview-server/scripts/render_variants.py
+python3 "<skill-dir>/scripts/render_variants.py" --root "<project-root>"
 ```
 
 What it does:
@@ -126,7 +128,7 @@ What it does:
    - Copies the variant's `.axaml` files into `.preview/AvaloniaPreviewHost/Variant/`
    - Runs `dotnet run --project .preview/AvaloniaPreviewHost -- --variant N --viewport wide --theme light --out .preview/output/1/wide-light.png`
    - Repeats for: `wide-dark`, `compact-light`, `compact-dark`
-2. Outputs total render time + path to gallery script
+2. Outputs total render time + path to gallery script. If a package or a render fails, the script prints the failure and returns exit code 1. Fix the variant before you start the gallery.
 
 Default viewports:
 - `wide`: 1280 × 800
@@ -139,7 +141,7 @@ Mobile viewports if `--mobile` flag passed:
 ### Step 5 — Serve the gallery
 
 ```bash
-python3 skills/avalonia/avalonia-pro-max/preview-server/scripts/serve_gallery.py
+python3 "<skill-dir>/scripts/serve_gallery.py" --root "<project-root>"
 ```
 
 What it does:

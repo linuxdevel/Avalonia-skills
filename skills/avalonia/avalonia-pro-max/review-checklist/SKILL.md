@@ -140,7 +140,7 @@ Apply this contract on both **12.1 and 11.3**. Use the control's actual supporte
 - [ ] `App.axaml` Styles ordered: theme → tokens → app styles
 - [ ] Unused styles / resources removed
 - [ ] All `x:Name` declarations are intentional and used
-- [ ] Localization-ready: no English strings hard-coded if app is multi-language (use `Resx`/`Avalonia.Localization`)
+- [ ] Localization-ready: no English strings hard-coded if app is multi-language (use `.resx` resource files)
 - [ ] Designer-mode preview works (`d:DesignWidth`/`d:DesignHeight` valid)
 - [ ] No `MessageBox.Show` left in production code (use `IDialogService` / FluentAvalonia ContentDialog)
 

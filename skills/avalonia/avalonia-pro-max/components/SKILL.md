@@ -178,42 +178,44 @@ For read-only tabular data in 12.1+, prefer the built-in `TableView` (`Avalonia.
 
 ## Sidebar Navigation (FluentAvalonia NavigationView)
 
+> The names below are for `FluentAvaloniaUI` 3.x (Avalonia 12). **(11.x)** `FluentAvaloniaUI` 2.x uses the same names without the `FA` prefix, for example `NavigationView`.
+
 ```xml
-<ui:NavigationView xmlns:ui="using:FluentAvalonia.UI.Controls"
+<ui:FANavigationView xmlns:ui="using:FluentAvalonia.UI.Controls"
                    PaneDisplayMode="Left"
                    IsPaneToggleButtonVisible="True"
                    OpenPaneLength="240"
                    IsBackButtonVisible="False"
                    AlwaysShowHeader="False">
-  <ui:NavigationView.MenuItems>
-    <ui:NavigationViewItem Content="Dashboard" Tag="dashboard">
-      <ui:NavigationViewItem.IconSource>
-        <ui:SymbolIconSource Symbol="Home"/>
-      </ui:NavigationViewItem.IconSource>
-    </ui:NavigationViewItem>
-    <ui:NavigationViewItem Content="Projects" Tag="projects">
-      <ui:NavigationViewItem.IconSource>
-        <ui:SymbolIconSource Symbol="Folder"/>
-      </ui:NavigationViewItem.IconSource>
-    </ui:NavigationViewItem>
-    <ui:NavigationViewItemSeparator/>
-    <ui:NavigationViewItem Content="Team" Tag="team">
-      <ui:NavigationViewItem.IconSource>
-        <ui:SymbolIconSource Symbol="People"/>
-      </ui:NavigationViewItem.IconSource>
-    </ui:NavigationViewItem>
-  </ui:NavigationView.MenuItems>
+  <ui:FANavigationView.MenuItems>
+    <ui:FANavigationViewItem Content="Dashboard" Tag="dashboard">
+      <ui:FANavigationViewItem.IconSource>
+        <ui:FASymbolIconSource Symbol="Home"/>
+      </ui:FANavigationViewItem.IconSource>
+    </ui:FANavigationViewItem>
+    <ui:FANavigationViewItem Content="Projects" Tag="projects">
+      <ui:FANavigationViewItem.IconSource>
+        <ui:FASymbolIconSource Symbol="Folder"/>
+      </ui:FANavigationViewItem.IconSource>
+    </ui:FANavigationViewItem>
+    <ui:FANavigationViewItemSeparator/>
+    <ui:FANavigationViewItem Content="Team" Tag="team">
+      <ui:FANavigationViewItem.IconSource>
+        <ui:FASymbolIconSource Symbol="People"/>
+      </ui:FANavigationViewItem.IconSource>
+    </ui:FANavigationViewItem>
+  </ui:FANavigationView.MenuItems>
 
-  <ui:NavigationView.FooterMenuItems>
-    <ui:NavigationViewItem Content="Settings" Tag="settings">
-      <ui:NavigationViewItem.IconSource>
-        <ui:SymbolIconSource Symbol="Setting"/>
-      </ui:NavigationViewItem.IconSource>
-    </ui:NavigationViewItem>
-  </ui:NavigationView.FooterMenuItems>
+  <ui:FANavigationView.FooterMenuItems>
+    <ui:FANavigationViewItem Content="Settings" Tag="settings">
+      <ui:FANavigationViewItem.IconSource>
+        <ui:FASymbolIconSource Symbol="Setting"/>
+      </ui:FANavigationViewItem.IconSource>
+    </ui:FANavigationViewItem>
+  </ui:FANavigationView.FooterMenuItems>
 
-  <ui:Frame x:Name="ContentFrame"/>
-</ui:NavigationView>
+  <ui:FAFrame x:Name="ContentFrame"/>
+</ui:FANavigationView>
 ```
 
 For non-FluentAvalonia apps, build a sidebar with `SplitView`:
@@ -286,14 +288,16 @@ Version notes: `ExtendClientAreaToDecorationsHint` / `ExtendClientAreaTitleBarHe
 
 ## Dialog (FluentAvalonia ContentDialog)
 
+> The names below are for `FluentAvaloniaUI` 3.x (Avalonia 12). **(11.x)** `FluentAvaloniaUI` 2.x uses the same names without the `FA` prefix, for example `ContentDialog`.
+
 ```csharp
-var dialog = new ContentDialog
+var dialog = new FAContentDialog
 {
     Title = "Delete project?",
     Content = "This action cannot be undone. All files will be permanently deleted.",
     PrimaryButtonText = "Delete",
     CloseButtonText = "Cancel",
-    DefaultButton = ContentDialogButton.Close
+    DefaultButton = FAContentDialogButton.Close
 };
 dialog.PrimaryButtonClick += (_, _) => viewModel.ConfirmDelete();
 await dialog.ShowAsync();
@@ -451,26 +455,28 @@ Use Ursa.Avalonia's `Skeleton` control if you depend on Ursa.
 
 ## Settings Row (FluentAvalonia SettingsExpander pattern)
 
+> The names below are for `FluentAvaloniaUI` 3.x (Avalonia 12). **(11.x)** `FluentAvaloniaUI` 2.x uses the same names without the `FA` prefix, for example `SettingsExpander`.
+
 ```xml
 <StackPanel Spacing="{StaticResource Space3}">
-  <ui:SettingsExpander Header="Appearance"
+  <ui:FASettingsExpander Header="Appearance"
                        Description="Choose how the app looks">
-    <ui:SettingsExpander.IconSource>
-      <ui:SymbolIconSource Symbol="Color"/>
-    </ui:SettingsExpander.IconSource>
-    <ui:SettingsExpanderItem Content="Theme">
-      <ui:SettingsExpanderItem.Footer>
+    <ui:FASettingsExpander.IconSource>
+      <ui:FASymbolIconSource Symbol="Color"/>
+    </ui:FASettingsExpander.IconSource>
+    <ui:FASettingsExpanderItem Content="Theme">
+      <ui:FASettingsExpanderItem.Footer>
         <ComboBox SelectedItem="{Binding SelectedTheme}"
                   ItemsSource="{Binding ThemeOptions}"
                   MinWidth="160"/>
-      </ui:SettingsExpanderItem.Footer>
-    </ui:SettingsExpanderItem>
-    <ui:SettingsExpanderItem Content="Accent color">
-      <ui:SettingsExpanderItem.Footer>
+      </ui:FASettingsExpanderItem.Footer>
+    </ui:FASettingsExpanderItem>
+    <ui:FASettingsExpanderItem Content="Accent color">
+      <ui:FASettingsExpanderItem.Footer>
         <ColorPicker Color="{Binding AccentColor}"/>
-      </ui:SettingsExpanderItem.Footer>
-    </ui:SettingsExpanderItem>
-  </ui:SettingsExpander>
+      </ui:FASettingsExpanderItem.Footer>
+    </ui:FASettingsExpanderItem>
+  </ui:FASettingsExpander>
 </StackPanel>
 ```
 

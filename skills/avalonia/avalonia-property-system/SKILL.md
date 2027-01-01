@@ -1,6 +1,6 @@
 ---
 name: avalonia-property-system
-description: Use when working with Avalonia's property system: StyledProperty, DirectProperty, AttachedProperty, property inheritance, metadata override, coercion, value priority, or observing property changes via GetObservable or OnPropertyChanged.
+description: "Use when working with Avalonia's property system: StyledProperty, DirectProperty, AttachedProperty, property inheritance, metadata override, coercion, value priority, or observing property changes via GetObservable or OnPropertyChanged."
 ---
 # Avalonia Property System
 
@@ -64,7 +64,7 @@ public string Text
 ## AttachedProperty
 
 ```csharp
-public static class Grid
+public class Grid : Panel   // a static class cannot be the TOwner type argument
 {
     public static readonly AttachedProperty<int> RowProperty =
         AvaloniaProperty.RegisterAttached<Grid, Control, int>(
@@ -104,9 +104,13 @@ myControl.SetCurrentValue(IsCheckedProperty, true);
 
 On a specific instance (reactive):
 ```csharp
+using Avalonia.Reactive;   // AnonymousObserver<T>
+
 myTextBox
     .GetObservable(TextBox.TextProperty)
-    .Subscribe(text => Console.WriteLine($"Text: {text}"));
+    .Subscribe(new AnonymousObserver<string?>(text => Console.WriteLine($"Text: {text}")));
+
+// Subscribe with a lambda needs the System.Reactive package and "using System;"
 
 // With debounce (requires System.Reactive)
 myTextBox

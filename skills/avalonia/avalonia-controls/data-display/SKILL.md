@@ -1,6 +1,6 @@
 ---
 name: avalonia-controls-data-display
-description: Use when working with Avalonia data display controls: TextBlock, Label, ItemsControl, ListBox, TableView (12.1+), DataGrid (maintenance mode), TreeDataGrid (commercial), TreeView, or Carousel. Includes a decision table for choosing a list/grid control, compiled-binding rules for DataGrid/TableView columns, touch/pen selection behavior, and Carousel swipe/wrap (12.0+). Note there is no built-in MarkdownViewer; use Markdown.Avalonia. Covers Avalonia 11.3, 12.0 and 12.1.
+description: "Use when working with Avalonia data display controls: TextBlock, Label, ItemsControl, ListBox, TableView (12.1+), DataGrid (maintenance mode), TreeDataGrid (commercial), TreeView, or Carousel. Includes a decision table for choosing a list/grid control, compiled-binding rules for DataGrid/TableView columns, touch/pen selection behavior, and Carousel swipe/wrap (12.0+). Note there is no built-in MarkdownViewer; use Markdown.Avalonia. Covers Avalonia 11.3, 12.0 and 12.1."
 ---
 
 # Avalonia Data Display Controls

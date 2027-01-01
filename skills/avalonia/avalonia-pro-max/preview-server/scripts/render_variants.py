@@ -33,6 +33,8 @@ REQUIRED_FILES    = ["Resources.axaml", "Styles.axaml", "PreviewScene.axaml"]
 
 
 def main() -> int:
+    # Paths may contain characters that the Windows console encoding cannot represent.
+    sys.stdout.reconfigure(errors="replace")
     p = argparse.ArgumentParser(description="Render Avalonia variants to PNG.")
     p.add_argument("--root", default=".")
     p.add_argument("--variants", default="", help="Comma-separated variant ids (default: all)")
@@ -70,23 +72,27 @@ def main() -> int:
 
     # One restore if any packages.txt exists with content
     if not args.no_restore:
-        _ensure_packages(host, variants_dir, variant_ids)
+        if not _ensure_packages(host, variants_dir, variant_ids):
+            return 1
         print("Running dotnet restore...")
         rc = subprocess.run(["dotnet", "restore", str(host)], cwd=root).returncode
         if rc != 0:
             print("ERROR: dotnet restore failed.", file=sys.stderr)
             return rc
 
+    failures: list[str] = []
     for vid in variant_ids:
         v_src = variants_dir / vid
         if not _validate_variant(v_src):
-            print(f"  ✗ variant {vid} skipped (missing required files)")
+            print(f"  FAILED variant {vid}: skipped, requires {', '.join(REQUIRED_FILES)}")
+            failures.append(f"variant {vid}")
             continue
 
-        # Copy variant files into host
+        # copyfile sets a new modification time. MSBuild compares timestamps, so a
+        # preserved old time (copy2) would make it reuse the previous variant.
         host_variant = host / "Variant"
         for fname in REQUIRED_FILES:
-            shutil.copy2(v_src / fname, host_variant / fname)
+            shutil.copyfile(v_src / fname, host_variant / fname)
 
         v_out = out_dir / vid
         v_out.mkdir(parents=True, exist_ok=True)
@@ -95,6 +101,7 @@ def main() -> int:
         for viewport in viewports:
             for theme in themes:
                 png = v_out / f"{viewport}-{theme}.png"
+                png.unlink(missing_ok=True)  # do not show an old image if this render fails
                 t0 = time.time()
                 cmd = [
                     "dotnet", "run", "--project", str(host),
@@ -108,12 +115,16 @@ def main() -> int:
                 rc = subprocess.run(cmd, cwd=root).returncode
                 dt = time.time() - t0
                 if rc != 0:
-                    print(f"  ✗ {viewport}-{theme} (failed in {dt:.1f}s)")
+                    print(f"  FAILED {viewport}-{theme} ({dt:.1f}s)")
+                    failures.append(f"{vid}/{viewport}-{theme}")
                 else:
-                    print(f"  ✓ {viewport}-{theme} ({dt:.1f}s) → {png.relative_to(root)}")
+                    print(f"  OK {viewport}-{theme} ({dt:.1f}s) -> {png.relative_to(root)}")
 
     total = time.time() - overall_start
     print()
+    if failures:
+        print(f"ERROR: {len(failures)} render(s) failed: {', '.join(failures)}", file=sys.stderr)
+        return 1
     print(f"Done in {total:.1f}s. Now run:")
     print(f"  python3 {Path(__file__).parent / 'serve_gallery.py'}")
     return 0
@@ -132,18 +143,21 @@ def _validate_variant(v_src: Path) -> bool:
     return all((v_src / f).exists() for f in REQUIRED_FILES)
 
 
-def _ensure_packages(host: Path, variants_dir: Path, variant_ids: list[str]) -> None:
-    """Read packages.txt from each variant and `dotnet add` any new ones."""
+def _ensure_packages(host: Path, variants_dir: Path, variant_ids: list[str]) -> bool:
+    """Read packages.txt from each variant and `dotnet add` any new ones.
+
+    Returns False if a package cannot be added.
+    """
     csproj = host / "AvaloniaPreviewHost.csproj"
-    existing = csproj.read_text()
+    existing = csproj.read_text(encoding="utf-8")
     seen: set[str] = set()
     for vid in variant_ids:
         pkg_file = variants_dir / vid / "packages.txt"
         if not pkg_file.exists():
             continue
-        for raw in pkg_file.read_text().splitlines():
-            line = raw.strip()
-            if not line or line.startswith("#"):
+        for raw in pkg_file.read_text(encoding="utf-8").splitlines():
+            line = raw.split("#", 1)[0].strip()  # remove comments
+            if not line:
                 continue
             # Accept "Name" or "Name:Version"
             name, _, version = line.partition(":")
@@ -156,7 +170,10 @@ def _ensure_packages(host: Path, variants_dir: Path, variant_ids: list[str]) -> 
             if version:
                 cmd += ["--version", version]
             print(f"  + adding NuGet ref: {name}{(' ' + version) if version else ''}")
-            subprocess.run(cmd, check=False)
+            if subprocess.run(cmd).returncode != 0:
+                print(f"ERROR: could not add package '{line}' from {pkg_file}.", file=sys.stderr)
+                return False
+    return True
 
 
 if __name__ == "__main__":

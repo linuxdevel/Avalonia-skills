@@ -261,17 +261,26 @@ Useful when subclassing a control only for behavior changes, not visual identity
 
 ## ContainerQuery (Responsive Styles)
 
+Put a `ContainerQuery` directly in a `Styles` collection, not inside a `Style`. Name the container with `Container.Name` and set `Container.Sizing`. The styles in the query cannot change the container itself.
+
 ```xml
-<Style Selector="local|MyPanel">
-    <Style Selector="^ /template/ TextBlock">
-        <ContainerQuery MinWidth="400">
-            <Setter Property="FontSize" Value="18"/>
+<Grid>
+    <Grid.Styles>
+        <ContainerQuery Name="host" Query="min-width:400">
+            <Style Selector="TextBlock.title">
+                <Setter Property="FontSize" Value="18"/>
+            </Style>
         </ContainerQuery>
-        <ContainerQuery MaxWidth="399">
-            <Setter Property="FontSize" Value="12"/>
+        <ContainerQuery Name="host" Query="max-width:399">
+            <Style Selector="TextBlock.title">
+                <Setter Property="FontSize" Value="12"/>
+            </Style>
         </ContainerQuery>
-    </Style>
-</Style>
+    </Grid.Styles>
+    <Border Container.Name="host" Container.Sizing="Width">
+        <TextBlock Classes="title" Text="Title"/>
+    </Border>
+</Grid>
 ```
 
 ---
@@ -303,7 +312,7 @@ Useful when subclassing a control only for behavior changes, not visual identity
 | Semi.Avalonia | `Semi.Avalonia` | Semi Design (modern, clean) |
 | SukiUI | `SukiUI` | Flat design, highly customizable |
 | ShadUI | GitHub: accntech/shad-ui | shadcn/ui inspired, modern |
-| FluentAvalonia | `FluentAvalonia` | WinUI3 Fluent controls + theme |
+| FluentAvalonia | `FluentAvaloniaUI` | WinUI3 Fluent controls + theme |
 | Ursa.Avalonia | `Irihi.Ursa` | Full UI library with rich controls |
 | AntDesign.Avalonia | GitHub: MicroSugarDeveloperOrg/AntDesign.Avalonia | Ant Design theme |
 | Neumorphism.Avalonia | GitHub: flarive/Neumorphism.Avalonia | Neumorphism soft-UI design |
@@ -317,7 +326,7 @@ Useful when subclassing a control only for behavior changes, not visual identity
 | Library | NuGet | Icons |
 |---|---|---|
 | Icons.Avalonia | `Projektanker.Icons.Avalonia` | FontAwesome, Material, and more |
-| IconPacks.Avalonia | `MahApps.Metro.IconPacks.Avalonia` | 21,000+ icons from multiple packs |
+| IconPacks.Avalonia | `IconPacks.Avalonia` | 21,000+ icons from multiple packs |
 | Material.Icons.Avalonia | `Material.Icons.Avalonia` | 6000+ Material Design Icons |
 | HeroIcons.Avalonia | GitHub: russkyc/heroicons-avalonia | Heroicons set |
 | Lucide.Avalonia | `Lucide.Avalonia` | Lucide icon library |

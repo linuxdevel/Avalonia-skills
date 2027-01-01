@@ -167,7 +167,6 @@ MyApp.Core/              — Shared ViewModels/Models
 ### Dependency Injection / Hosting
 | Library | NuGet | Purpose |
 |---|---|---|
-| Lemon.Hosting.Avaloniaui | `Lemon.Hosting.Avaloniaui` | .NET Generic Host integration for Avalonia |
 | Prism.Avalonia | `Prism.Avalonia` | IoC, modules, regions, navigation |
 | AvaloniaInside.Shell | GitHub: AvaloniaInside/Shell | Shell navigation + side menu for mobile/desktop |
 
@@ -187,7 +186,7 @@ MyApp.Core/              — Shared ViewModels/Models
 ### Misc
 - **ShowMeTheXaml.Avalonia** — display corresponding XAML at runtime for demos/docs (`ShowMeTheXaml.Avalonia`)
 - **Verify.Avalonia** — extends Verify for Avalonia headless UI snapshot testing (`Verify.Avalonia`)
-- **Sortable.Avalonia** — animated drag-drop sort behavior attachments (`sortable-avalonia`)
+- **Sortable.Avalonia** — animated drag-drop sort behavior attachments (`Sortable.Avalonia`)
 - **AsyncImageLoader.Avalonia** — async image loading from web for Image controls (`AsyncImageLoader.Avalonia`)
 
 ## Common Mistakes

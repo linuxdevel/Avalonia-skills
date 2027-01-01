@@ -114,7 +114,7 @@ For responsive columns, swap to `WrapPanel` with min card widths:
 ```
 …and set `MinWidth="280" MaxWidth="360"` on the card.
 
-For powerful auto-grid behavior, use `AvaloniaAutoGrid` or custom `Layout` with `ItemsRepeater`.
+For powerful auto-grid behavior, use `ItemsRepeater` with `UniformGridLayout` (package `Avalonia.Controls.ItemsRepeater`).
 
 ### Settings Page
 
@@ -122,10 +122,10 @@ For powerful auto-grid behavior, use `AvaloniaAutoGrid` or custom `Layout` with 
 <ScrollViewer>
   <StackPanel MaxWidth="720" Margin="24" Spacing="{StaticResource Space6}">
     <TextBlock Classes="h1" Text="Settings"/>
-    <ui:SettingsExpander Header="Account" .../>
-    <ui:SettingsExpander Header="Appearance" .../>
-    <ui:SettingsExpander Header="Notifications" .../>
-    <ui:SettingsExpander Header="Privacy" .../>
+    <ui:FASettingsExpander Header="Account" .../>
+    <ui:FASettingsExpander Header="Appearance" .../>
+    <ui:FASettingsExpander Header="Notifications" .../>
+    <ui:FASettingsExpander Header="Privacy" .../>
   </StackPanel>
 </ScrollViewer>
 ```
@@ -184,12 +184,14 @@ Guidance: it replaces the hand-rolled "sidebar on desktop, overlay on compact" `
 
 ### Adaptive nav (single source of truth)
 
+`FluentAvaloniaUI` 3.x names (Avalonia 12). **(11.x)** In 2.x, remove the `FA` prefix. `NavView` is the `x:Name` of the navigation view.
+
 ```csharp
-NavigationView.PaneDisplayMode = window.Bounds.Width switch
+NavView.PaneDisplayMode = window.Bounds.Width switch
 {
-    < 640  => NavigationViewPaneDisplayMode.LeftMinimal,
-    < 1024 => NavigationViewPaneDisplayMode.LeftCompact,
-    _      => NavigationViewPaneDisplayMode.Left
+    < 640  => FANavigationViewPaneDisplayMode.LeftMinimal,
+    < 1024 => FANavigationViewPaneDisplayMode.LeftCompact,
+    _      => FANavigationViewPaneDisplayMode.Left
 };
 ```
 
@@ -261,8 +263,8 @@ Reserve 40 px top safe area for the drag region. Add a `DragRegion` element with
 
 - Use `SafeAreaPadding` from `TopLevel.InsetsManager`:
   ```csharp
-  var insets = TopLevel.GetTopLevel(this)!.InsetsManager;
-  insets.DisplayEdgeToEdge = true;
+  var insets = TopLevel.GetTopLevel(this)?.InsetsManager;
+  if (insets is not null) insets.DisplayEdgeToEdgePreference = true;
   ```
 - Bottom nav must respect home-indicator inset.
 - Touch targets ≥44×44 dp.

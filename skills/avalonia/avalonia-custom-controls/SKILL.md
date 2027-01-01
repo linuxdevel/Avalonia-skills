@@ -169,9 +169,18 @@ public class CircularPanel : Panel
 {
     protected override Size MeasureOverride(Size availableSize)
     {
+        double childWidth = 0, childHeight = 0;
         foreach (var child in Children)
+        {
             child.Measure(availableSize);
-        return availableSize;
+            childWidth = Math.Max(childWidth, child.DesiredSize.Width);
+            childHeight = Math.Max(childHeight, child.DesiredSize.Height);
+        }
+        // ScrollViewer and StackPanel pass an infinite size. Returning it throws
+        // InvalidOperationException, so use a size based on the largest child.
+        return new Size(
+            double.IsInfinity(availableSize.Width) ? childWidth * 4 : availableSize.Width,
+            double.IsInfinity(availableSize.Height) ? childHeight * 4 : availableSize.Height);
     }
 
     protected override Size ArrangeOverride(Size finalSize)
@@ -213,13 +222,13 @@ protected override Type StyleKeyOverride => typeof(Button);
 | HotAvalonia | `HotAvalonia` | Hot reload for AXAML during control development |
 | Avant Garde | GitHub: kuiperzone/AvantGarde | Standalone XAML previewer for control libraries |
 | ShowMeTheXaml.Avalonia | `ShowMeTheXaml.Avalonia` | Show rendered XAML at runtime (useful for demos) |
-| Avalonia.Xaml.Behaviors | `Avalonia.Xaml.Behaviors` | Attach behaviors to controls without subclassing |
-| Sortable.Avalonia | `sortable-avalonia` | Drag-drop sort behavior for ItemsControls |
+| Xaml.Behaviors.Avalonia | `Xaml.Behaviors.Avalonia` | Attach behaviors to controls without subclassing |
+| Sortable.Avalonia | `Sortable.Avalonia` | Drag-drop sort behavior for ItemsControls |
 
-### Behaviors (Avalonia.Xaml.Behaviors)
+### Behaviors (Xaml.Behaviors.Avalonia)
 Add interactivity without code-behind or subclassing:
 ```xml
-<!-- NuGet: Avalonia.Xaml.Behaviors -->
+<!-- NuGet: Xaml.Behaviors.Avalonia -->
 <Button>
     <Interaction.Behaviors>
         <EventTriggerBehavior EventName="Click">

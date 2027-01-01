@@ -108,8 +108,8 @@ public partial class AppDelegate : AvaloniaAppDelegate<App>
             .WithInterFont()
             .With(new iOSPlatformOptions
             {
-                RenderingMode = new[] { iOSRenderingMode.Metal, iOSRenderingMode.OpenGl },
-                EnableHighRefreshRate = false   // opt out of high refresh rate
+                RenderingMode = new[] { iOSRenderingMode.Metal, iOSRenderingMode.OpenGl }
+                // EnableHighRefreshRate = false   // needs Avalonia 12.2+; does not exist in earlier versions
             });
 }
 ```

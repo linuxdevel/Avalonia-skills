@@ -1,6 +1,6 @@
 ---
 name: avalonia-controls-media
-description: Use when working with Avalonia media controls: Image, DrawingImage (incl. Viewbox 12.0+), PathIcon, MediaPlayerControl (LibVLCSharp), or NativeWebView/NativeWebDialog (Avalonia.Controls.WebView, open source in 12.0+, commercial in 11.x). Covers asset loading URIs, stretch modes, vector icons, video playback setup, and web content embedding.
+description: "Use when working with Avalonia media controls: Image, DrawingImage (incl. Viewbox 12.0+), PathIcon, MediaPlayerControl (LibVLCSharp), or NativeWebView/NativeWebDialog (Avalonia.Controls.WebView, open source in 12.0+, commercial in 11.x). Covers asset loading URIs, stretch modes, vector icons, video playback setup, and web content embedding."
 ---
 
 # Avalonia Media Controls
@@ -320,7 +320,7 @@ dialog.Show();            // or dialog.Show(owner) with a TopLevel
 | FFME.Avalonia | GitHub: WangsYi/ffme.avalonia | FFmpeg-based MediaElement |
 | Mpv.Avalonia | GitHub: saverinonrails/Mpv.Avalonia | MPV + OpenGL media control |
 | MediaPlayerUI.NET | `MediaPlayerUI.NET` | Reusable media player UI shell |
-| CefGlue | `Xilium.CefGlue.Avalonia` | Chromium Embedded Framework WebView (bundled Chromium; alternative to the native `NativeWebView`) |
+| CefGlue | `CefGlue.Avalonia` | Chromium Embedded Framework WebView (bundled Chromium; alternative to the native `NativeWebView`) |
 | OutSystems WebView | GitHub: OutSystems/WebView | Full-featured Avalonia WebView |
 | MuPDFCore | `MuPDFCore` | PDF/XPS/ePub rendering via MuPDF |
 | Markdown.Avalonia | `Markdown.Avalonia` | Markdown renderer control |

@@ -25,6 +25,7 @@ DEFAULT_PORT = 8765
 
 
 def main() -> int:
+    sys.stdout.reconfigure(errors="replace")
     p = argparse.ArgumentParser(description="Build and serve the variant comparison gallery.")
     p.add_argument("--root", default=".")
     p.add_argument("--port", type=int, default=DEFAULT_PORT)
@@ -44,7 +45,7 @@ def main() -> int:
         return 1
 
     index_html = _render_index(catalog)
-    (out_dir / "index.html").write_text(index_html)
+    (out_dir / "index.html").write_text(index_html, encoding="utf-8")
     print(f"Wrote {out_dir / 'index.html'}")
     print(f"  variants:  {', '.join(catalog['variants'])}")
     print(f"  viewports: {', '.join(catalog['viewports'])}")
@@ -82,7 +83,7 @@ def _scan_catalog(out_dir: Path) -> dict:
             continue
         vid = v_dir.name
         readme = v_dir.parent.parent / "variants" / vid / "README.md"
-        intent = readme.read_text() if readme.exists() else ""
+        intent = readme.read_text(encoding="utf-8") if readme.exists() else ""
 
         v_images: dict[str, dict[str, str]] = {}
         for png in sorted(v_dir.glob("*.png")):
@@ -96,7 +97,7 @@ def _scan_catalog(out_dir: Path) -> dict:
         if v_images:
             variants.append(vid)
             images[vid] = v_images
-            (out_dir / vid / "_intent.txt").write_text(intent)
+            (out_dir / vid / "_intent.txt").write_text(intent, encoding="utf-8")
     return {
         "variants":  variants,
         "viewports": sorted(viewports, key=_viewport_sort_key),

@@ -110,7 +110,7 @@ public MainWindow()
 
 | Converter | Usage |
 |---|---|
-| `BooleanToVisibilityConverter` | `bool` → `IsVisible` (rarely needed; bind `IsVisible` to `bool` directly) |
+| `BoolConverters.Not` / `And` / `Or` | `bool` logic. Bind `IsVisible` to a `bool` directly; Avalonia has no `BooleanToVisibilityConverter` |
 | `StringConverters.IsNullOrEmpty` | `string` → `bool` |
 | `StringConverters.IsNotNullOrEmpty` | `string` → `bool` |
 | `ObjectConverters.IsNull` | `object` → `bool` |
@@ -213,7 +213,7 @@ public class FullNameConverter : IMultiValueConverter
 For sorting and filtering, use `DataGridCollectionView`:
 ```csharp
 var view = new DataGridCollectionView(myObservableList);
-view.SortDescriptions.Add(new SortDescription("Name", ListSortDirection.Ascending));
+view.SortDescriptions.Add(DataGridSortDescription.FromPath("Name", ListSortDirection.Ascending));
 view.Filter = item => ((MyItem)item).IsActive;
 DataContext = new { Items = view };
 ```
@@ -305,15 +305,14 @@ Each item in a collection gets its own DataContext. Declare `x:DataType` on the 
 
 ## Binding Debugging
 
-```xml
-<!-- Enable trace output for a specific binding -->
-<TextBlock Text="{Binding Name, diag:Binding.DebugMode=True}"
-           xmlns:diag="clr-namespace:Avalonia.Diagnostics;assembly=Avalonia"/>
+```csharp
+// Program.cs — write binding errors to the trace output
+AppBuilder.Configure<App>().UsePlatformDetect().LogToTrace(LogEventLevel.Warning, LogArea.Binding);
 ```
 
 - **DevTools (F12 in Debug builds)** — (12.0+) `AvaloniaUI.DiagnosticsSupport` package + `this.AttachDeveloperTools()` in `App`; (11.x) `Avalonia.Diagnostics` package + `this.AttachDevTools()` (package does not exist for 12). Data Context panel shows current DataContext hierarchy and property values.
 - **Output window**: Binding errors appear as warnings, e.g. `[Binding] Could not find a matching property accessor for 'Name'`.
-- Check `TraceLevel` on bindings: `{Binding Name, TraceLevel=Verbose}`.
+- Avalonia bindings have no `TraceLevel` or `DebugMode` property (that is WPF). For more detail, use `LogEventLevel.Verbose` in `LogToTrace`.
 
 ---
 
