@@ -162,6 +162,10 @@ Examples:
 - `git` or `curl` (for the installer)
 - A compatible AI agent: [OpenCode](https://opencode.ai), Claude Code, Grok Build (formerly Cursor), or any agent that supports the skills directory convention
 
+## Fixes and improvements
+
+If you fix or improve something in these skills, please send the change as a [pull request](https://github.com/linuxdevel/Avalonia-skills/pulls). [CONTRIBUTING.md](CONTRIBUTING.md) gives the steps. To report a fault without a fix, open an [issue](https://github.com/linuxdevel/Avalonia-skills/issues).
+
 ## License and credits
 
 Copyright (c) 2026 Arne Brune Olsen (linuxdevel)
