@@ -15,6 +15,32 @@ Each skill is a focused reference document: real code patterns, key APIs, and th
 
 ## Install
 
+### Claude Code
+
+The [shell installer](#shell-installer) needs `bash`, and `git` or `curl`. It skips an agent whose skills directory does not exist, so create the directory first:
+
+```sh
+mkdir -p ~/.claude/skills
+curl -LsSf https://raw.githubusercontent.com/linuxdevel/Avalonia-skills/main/install.sh | bash
+```
+
+The installer creates the symbolic link `~/.claude/skills/avalonia`. It also installs the skills for every other agent directory that it detects.
+
+Start a new Claude Code session and run `/skills`. The list must contain `avalonia`. Claude Code loads the skill when a task matches, or you can type `/avalonia` to load the skill yourself.
+
+### OpenCode
+
+The [shell installer](#shell-installer) needs `bash`, and `git` or `curl`. It skips an agent whose skills directory does not exist, so create the directory first:
+
+```sh
+mkdir -p ~/.config/opencode/skills
+curl -LsSf https://raw.githubusercontent.com/linuxdevel/Avalonia-skills/main/install.sh | bash
+```
+
+The installer creates the symbolic link `~/.config/opencode/skills/avalonia`. It also installs the skills for every other agent directory that it detects.
+
+Start a new OpenCode session and ask: "Use the avalonia skill to review this project." OpenCode must load the `avalonia` skill. OpenCode also reads `~/.claude/skills/`, so an existing Claude Code installation is available in OpenCode without a second installation.
+
 ### Codex plugin
 
 From a local checkout, register the marketplace and install the plugin with a current Codex CLI:
@@ -36,7 +62,7 @@ curl -LsSf https://raw.githubusercontent.com/linuxdevel/Avalonia-skills/main/ins
 
 The installer:
 - Downloads skills to `~/.local/share/avalonia-skills/`
-- Creates symlinks in all detected agent directories (`~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/`)
+- Creates symlinks in all agent skills directories that already exist (`~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/`)
 - Is idempotent — safe to re-run to update
 
 ### Custom target directory
@@ -107,6 +133,14 @@ Examples:
 - `git` or `curl` (for the installer)
 - A compatible AI agent: [OpenCode](https://opencode.ai), Claude Code, or any agent that supports the skills directory convention
 
-## License
+## License and credits
 
-MIT
+Copyright (c) 2026 Arne Brune Olsen (linuxdevel)
+
+Author: Arne Brune Olsen, GitHub user [linuxdevel](https://github.com/linuxdevel), amateur radio callsign LA8OGA.
+
+The skills are available under the [MIT License](LICENSE). If you copy or share the skills, or a substantial portion of them, you must include the copyright notice and the license text.
+
+Apps that you build with the help of these skills do not need a credit. If you want to give one, you may use this line:
+
+> Built with the help of [Avalonia-skills](https://github.com/linuxdevel/Avalonia-skills) by linuxdevel (LA8OGA).
