@@ -13,7 +13,7 @@ Avalonia exposes accessibility through:
 | `Focusable` / `IsTabStop` / `TabIndex` | Keyboard traversal |
 | Focus pseudoclasses (`:focus`, `:focus-visible`, `:focus-within`) | Visible focus indication |
 | `KeyBindings`, `HotKey`, `KeyGesture` | Shortcuts |
-| `RequestedThemeVariant`, platform settings (`TopLevel.PlatformSettings` (11.x), `visual.GetPlatformSettings()` (12.0+)) | High-contrast / dark mode / reduced motion |
+| `RequestedThemeVariant`, platform settings (`TopLevel.PlatformSettings` (11.x), `visual.GetPlatformSettings()` (12.0+)) | High-contrast / dark mode (not reduced motion: Avalonia has no API for it) |
 | `AccessKey` (`_File`) | Mnemonic underline shortcuts |
 | `ToolTip.Tip` | Hover and screen-reader hints |
 
@@ -93,8 +93,7 @@ Minimum: 2px ring, contrast ≥3:1 against the surface.
 
 ### Modes
 ```xml
-<StackPanel KeyboardNavigation.TabNavigation="Cycle"
-            KeyboardNavigation.DirectionalNavigation="Contained">
+<StackPanel KeyboardNavigation.TabNavigation="Cycle">
   …
 </StackPanel>
 ```
@@ -102,8 +101,9 @@ Minimum: 2px ring, contrast ≥3:1 against the surface.
 | Mode | Effect |
 |---|---|
 | `Continue` (default) | Tab traverses normally |
-| `Local` | Tab cycles within the container |
-| `Cycle` | Cycles within and stops |
+| `Local` | `TabIndex` values are compared only inside the container |
+| `Cycle` | Moving past the last control returns to the first |
+| `Contained` | Focus stops at the edge of the container |
 | `Once` | Container as a whole gets one tab stop |
 | `None` | Skipped |
 
@@ -113,7 +113,7 @@ Avalonia 12 adds a Focus Traversal API: public `IFocusManager` (`FindNextElement
 
 ### Arrow-key navigation
 
-Set `KeyboardNavigation.DirectionalNavigation` for Lists/grids to allow arrow keys.
+`ListBox`, `TreeView`, `TabControl` and menus support arrow keys by default. For other containers, set `XYFocus.NavigationModes="Keyboard"` on the container. Avalonia has no `KeyboardNavigation.DirectionalNavigation` property (that is WPF).
 
 ### Mnemonics
 

@@ -12,7 +12,7 @@ description: Use when picking an icon library, drawing custom icons, embedding S
 | **Lucide.Avalonia** | `Lucide.Avalonia` | Modern stroke (Feather-derived) | First pick for modern UIs. Single visual language. |
 | **Material.Icons.Avalonia** | `Material.Icons.Avalonia` | Material Design (filled + outline) | 6,000+ icons. Pair with Material.Avalonia. |
 | **Projektanker.Icons.Avalonia** | `Projektanker.Icons.Avalonia` + provider pkg | Multi-provider (FontAwesome, MDI) | Use when you need FontAwesome specifically. |
-| **MahApps.Metro.IconPacks.Avalonia** | `MahApps.Metro.IconPacks.Avalonia` | 21,000+ across 9 packs | Largest selection; heavier dependency. |
+| **IconPacks.Avalonia** | `IconPacks.Avalonia` (all packs) or one pack, such as `IconPacks.Avalonia.Material` | 21,000+ across 9 packs | Largest selection; heavier dependency. |
 | **FluentSystemIcons** | `FluentIcons.Avalonia` | Microsoft Fluent | Best with FluentAvalonia / Windows-feel apps. |
 | **HeroIcons.Avalonia** | community (russkyc/heroicons-avalonia) | Tailwind Heroicons | Great with shadcn-style designs. |
 
@@ -29,21 +29,17 @@ dotnet add package Lucide.Avalonia
 ```
 
 ```xml
-<Window xmlns="https://github.com/avaloniaui"
-        xmlns:lucide="using:Lucide.Avalonia">
-  <lucide:Lucide Icon="Home" Width="20" Height="20"
-                 StrokeBrush="{DynamicResource TextPrimaryBrush}"
-                 StrokeThickness="1.75"/>
-</Window>
+<!-- No xmlns declaration and no style include are needed -->
+<LucideIcon Kind="House" Size="20" StrokeWidth="1.75"
+            Foreground="{DynamicResource TextPrimaryBrush}"/>
 ```
 
 Set app-wide defaults via Style:
 ```xml
-<Style Selector="lucide|Lucide">
-  <Setter Property="Width" Value="18"/>
-  <Setter Property="Height" Value="18"/>
-  <Setter Property="StrokeThickness" Value="1.75"/>
-  <Setter Property="StrokeBrush" Value="{DynamicResource TextPrimaryBrush}"/>
+<Style Selector="LucideIcon">
+  <Setter Property="Size" Value="18"/>
+  <Setter Property="StrokeWidth" Value="1.75"/>
+  <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
 </Style>
 ```
 
@@ -71,13 +67,15 @@ dotnet add package Projektanker.Icons.Avalonia.FontAwesome
 
 `Program.cs`:
 ```csharp
-public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App>()
-    .UsePlatformDetect()
-    .WithIcons(c => c.Register<FontAwesomeIconProvider>());
+public static AppBuilder BuildAvaloniaApp()
+{
+    IconProvider.Current.Register<FontAwesomeIconProvider>();
+    return AppBuilder.Configure<App>().UsePlatformDetect();
+}
 ```
 
 ```xml
-<i:Icon xmlns:i="using:Projektanker.Icons.Avalonia"
+<i:Icon xmlns:i="https://github.com/projektanker/icons.avalonia"
         Value="fa-solid fa-house" FontSize="20"/>
 ```
 
@@ -105,7 +103,6 @@ This is fine for a handful of icons; for >10, use a library.
 ## SVG Files (Svg.Skia)
 
 ```sh
-dotnet add package Svg.Skia
 dotnet add package Svg.Controls.Skia.Avalonia
 ```
 
@@ -143,16 +140,16 @@ Stroke widths: 1.5 or 1.75 for stroke icons. Filled icons need no stroke setting
 
 ## Coloring Icons
 
-Use `Foreground` (PathIcon, MaterialIcon) or `StrokeBrush` (Lucide) bound to semantic tokens — never hardcode:
+Use `Foreground` (PathIcon, MaterialIcon, LucideIcon) bound to semantic tokens — never hardcode:
 
 ```xml
-<lucide:Lucide Icon="Trash" StrokeBrush="{DynamicResource DangerBrush}"/>
+<LucideIcon Kind="Trash" Foreground="{DynamicResource DangerBrush}"/>
 ```
 
 For buttons that swap icon color on hover:
 ```xml
-<Style Selector="Button.icon:pointerover lucide|Lucide">
-  <Setter Property="StrokeBrush" Value="{DynamicResource AccentBrush}"/>
+<Style Selector="Button.icon:pointerover LucideIcon">
+  <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
 </Style>
 ```
 

@@ -1,6 +1,6 @@
 ---
 name: avalonia-controls-navigation
-description: Use when working with Avalonia navigation controls: TabControl (TabItem.IconTemplate 12.0+), Menu, ContextMenu, Flyout (FlyoutBase.IsOpen 12.0+), NativeMenu/NativeDock.Menu, TrayIcon, and the page-based navigation set added in 12.0 (Page, ContentPage, NavigationPage, TabbedPage, DrawerPage, CarouselPage, CommandBar). Covers tab binding, menu command wiring, access keys, context menu DataContext, tray icons, and mobile-style page stacks. HamburgerMenu does not exist in core.
+description: "Use when working with Avalonia navigation controls: TabControl (TabItem.IconTemplate 12.0+), Menu, ContextMenu, Flyout (FlyoutBase.IsOpen 12.0+), NativeMenu/NativeDock.Menu, TrayIcon, and the page-based navigation set added in 12.0 (Page, ContentPage, NavigationPage, TabbedPage, DrawerPage, CarouselPage, CommandBar). Covers tab binding, menu command wiring, access keys, context menu DataContext, tray icons, and mobile-style page stacks. HamburgerMenu does not exist in core."
 ---
 
 # Avalonia Navigation Controls
@@ -285,9 +285,9 @@ Top-level application menu bar. Contains `MenuItem` hierarchy.
     </MenuItem>
 
     <MenuItem Header="_Edit">
-        <MenuItem Header="Cu_t"   Command="ApplicationCommands.Cut"   InputGesture="Ctrl+X"/>
-        <MenuItem Header="_Copy"  Command="ApplicationCommands.Copy"  InputGesture="Ctrl+C"/>
-        <MenuItem Header="_Paste" Command="ApplicationCommands.Paste" InputGesture="Ctrl+V"/>
+        <MenuItem Header="Cu_t"   Command="{Binding #Editor.Cut}"   InputGesture="Ctrl+X"/>
+        <MenuItem Header="_Copy"  Command="{Binding #Editor.Copy}"  InputGesture="Ctrl+C"/>
+        <MenuItem Header="_Paste" Command="{Binding #Editor.Paste}" InputGesture="Ctrl+V"/>
     </MenuItem>
 
     <MenuItem Header="_Help">
@@ -295,6 +295,8 @@ Top-level application menu bar. Contains `MenuItem` hierarchy.
     </MenuItem>
 </Menu>
 ```
+
+`#Editor` is a `TextBox` with `x:Name="Editor"` in the same view; the binding calls its `Cut()`, `Copy()` and `Paste()` methods. Avalonia has no `ApplicationCommands` class (that is WPF).
 
 ---
 
@@ -428,7 +430,9 @@ In `App.axaml`:
 ```xml
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="MyApp.App">
+             xmlns:vm="using:MyApp.ViewModels"
+             x:Class="MyApp.App"
+             x:DataType="vm:MainWindowViewModel">
     <TrayIcon.Icons>
         <TrayIcons>
             <TrayIcon Icon="/Assets/tray-icon.ico"
@@ -451,7 +455,7 @@ In `App.axaml`:
 ```
 
 ```csharp
-// In App.axaml.cs — wire DataContext for TrayIcon commands
+// In App.axaml.cs — TrayIcon bindings use the DataContext of the Application
 public override void OnFrameworkInitializationCompleted()
 {
     if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
@@ -459,10 +463,8 @@ public override void OnFrameworkInitializationCompleted()
         var vm = new MainWindowViewModel();
         desktop.MainWindow = new MainWindow { DataContext = vm };
 
-        // TrayIcon DataContext
-        if (TrayIcon.GetIcons(this) is { } icons)
-            foreach (var icon in icons)
-                icon.DataContext = vm;  // or a dedicated TrayIconVm
+        // TrayIcon has no DataContext property. Set it on the Application instead.
+        DataContext = vm;  // or a dedicated view model for the tray icon
     }
     base.OnFrameworkInitializationCompleted();
 }

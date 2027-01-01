@@ -25,20 +25,17 @@ For controls beyond the built-ins, these libraries are widely used:
 
 | Library | NuGet | Highlights |
 |---|---|---|
-| FluentAvalonia | `FluentAvalonia` | WinUI3-style controls (NavigationView, InfoBar, TeachingTip, etc.) |
+| FluentAvalonia | `FluentAvaloniaUI` | WinUI3-style controls (`FANavigationView`, `FAInfoBar`, `FATeachingTip`, etc.; no `FA` prefix in the 2.x packages for 11.x) |
 | Ursa.Avalonia | `Irihi.Ursa` | Full-featured cross-platform UI control set |
 | SukiUI | `SukiUI` | Flat-design controls and dialogs |
-| AvaloniaEdit | `AvaloniaEdit` | Code editor with syntax highlighting (port of AvalonEdit) |
+| AvaloniaEdit | `Avalonia.AvaloniaEdit` | Code editor with syntax highlighting (port of AvalonEdit) |
 | DialogHost.Avalonia | `DialogHost.Avalonia` | Managed async overlay dialogs |
-| MessageBox.Avalonia | `MsgBox.Avalonia` | Simple message box dialogs |
+| MessageBox.Avalonia | `MessageBox.Avalonia` | Simple message box dialogs |
 | AvaloniaColorPicker | `AvaloniaColorPicker` | RGB/HSB/CIELAB color picker |
 | PanAndZoom | `PanAndZoom` | Pan and zoom container control |
 | AvaloniaHex | `AvaloniaHex` | Hex editor control |
-| RangeSlider | `Avalonia.RangeSlider` | Dual-handle range slider |
+| RangeSlider | `RangeSlider.Avalonia` | Dual-handle range slider |
 | Tabalonia | `Tabalonia` | Draggable tab control |
-| AvaloniaAutoGrid | `AvaloniaAutoGrid` | Auto-sizing Grid replacement |
-| AvaloniaProgressRing | `AvaloniaProgressRing` | Circular progress ring |
-| Paginator.Avalonia | `AvaloniaUtils.Paginator` | Pagination control |
 | NodifyAvalonia | GitHub: BAndysc/nodify-avalonia | Node-based editor controls |
 | Dock | `Dock.Avalonia` | VS-style docking layout |
 | LiveCharts2 | `LiveChartsCore.SkiaSharpView.Avalonia` | Interactive charts and gauges |

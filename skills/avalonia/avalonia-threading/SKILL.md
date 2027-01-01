@@ -80,24 +80,31 @@ public partial class SearchViewModel : ObservableObject   // CommunityToolkit.Mv
     [ObservableProperty] private bool _isBusy;
     [ObservableProperty] private string? _error;
 
-    [RelayCommand]
+    // Without AllowConcurrentExecutions, the command is disabled while a search runs,
+    // so a new search could not cancel the old one.
+    [RelayCommand(AllowConcurrentExecutions = true)]
     private async Task SearchAsync(string query)
     {
         _cts?.Cancel();
-        _cts?.Dispose();
-        _cts = new CancellationTokenSource();
-        var ct = _cts.Token;
+        var cts = _cts = new CancellationTokenSource();
+        var ct = cts.Token;
 
         IsBusy = true; Error = null;                  // UI thread
         try
         {
             var results = await Task.Run(() => _service.Search(query, ct), ct); // worker
+            ct.ThrowIfCancellationRequested();         // a newer search may have started
             Results.Clear();                           // back on UI thread
             foreach (var r in results) Results.Add(r);
         }
         catch (OperationCanceledException) { /* superseded */ }
-        catch (Exception ex) { Error = ex.Message; }
-        finally { IsBusy = false; }
+        catch (Exception ex) { if (_cts == cts) Error = ex.Message; }
+        finally
+        {
+            // Only the newest search may change the shared state.
+            if (_cts == cts) { _cts = null; IsBusy = false; }
+            cts.Dispose();
+        }
     }
 
     public ObservableCollection<ResultItem> Results { get; } = new();

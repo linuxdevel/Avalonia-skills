@@ -1,6 +1,6 @@
 ---
 name: avalonia-controls-input
-description: Use when working with Avalonia input controls: Button, ToggleButton, RadioButton, CheckBox, TextBox, ComboBox, Slider, Calendar, DatePicker, TimePicker, NumericUpDown, or VirtualKeyboard. Covers key properties, events, binding patterns, placeholder text (PlaceholderText in 12, Watermark in 11.x), ToggleButton IsCheckedChanged, touch/pen selection, and common pitfalls for Avalonia 11.3, 12.0 and 12.1.
+description: "Use when working with Avalonia input controls: Button, ToggleButton, RadioButton, CheckBox, TextBox, ComboBox, Slider, Calendar, DatePicker, TimePicker, NumericUpDown, or VirtualKeyboard. Covers key properties, events, binding patterns, placeholder text (PlaceholderText in 12, Watermark in 11.x), ToggleButton IsCheckedChanged, touch/pen selection, and common pitfalls for Avalonia 11.3, 12.0 and 12.1."
 ---
 
 # Avalonia Input Controls
@@ -122,15 +122,15 @@ public bool? AllSelected
 |---|---|---|
 | `Text` | `string` | TwoWay by default — do **not** add `Mode=TwoWay` |
 | `PlaceholderText` | `string` | Placeholder text **(12.0+)**. `Watermark` is the **(11.x)** name — obsolete in 12 (warns) |
-| `PlaceholderForeground` | `IBrush` | Placeholder color **(12.0+)** (`WatermarkForeground` in 11.x) |
+| `PlaceholderForeground` | `IBrush` | Placeholder color **(12.0+)**. No equivalent property on `TextBox` in 11.x |
 | `UseFloatingPlaceholder` | `bool` | Placeholder floats above text when focused **(12.0+)** (`UseFloatingWatermark` in 11.x) |
 | `MaxLength` | `int` | 0 = unlimited |
 | `AcceptsReturn` | `bool` | Multiline input |
 | `TextWrapping` | `TextWrapping` | `NoWrap`, `Wrap`, `WrapWithOverflow` |
 | `IsReadOnly` | `bool` | Prevents editing |
 | `PasswordChar` | `char` | Masks input (e.g. `•`) |
-| `SelectionStart` | `int` | Caret/selection start |
-| `SelectionLength` | `int` | Selection length |
+| `SelectionStart` / `SelectionEnd` | `int` | Selection range (there is no `SelectionLength`) |
+| `SelectedText` | `string` | Get or replace the selected text |
 | `InnerLeftContent` | `object` | Icon inside left edge |
 | `InnerRightContent` | `object` | Icon inside right edge |
 
@@ -154,7 +154,7 @@ public bool? AllSelected
 </TextBox>
 ```
 
-> The same `PlaceholderText` / `PlaceholderForeground` pair (12.0+) also exists on `AutoCompleteBox`, `CalendarDatePicker` and `NumericUpDown` (each keeps obsolete `Watermark` / `WatermarkForeground` for 11.x compatibility). `ComboBox` always used `PlaceholderText`.
+> The same `PlaceholderText` / `PlaceholderForeground` pair (12.0+) also exists on `AutoCompleteBox`, `CalendarDatePicker` and `NumericUpDown` (each keeps the obsolete name `Watermark` for 11.x code). `ComboBox` always used `PlaceholderText`.
 
 ---
 
@@ -275,8 +275,8 @@ calendar.BlackoutDates.Add(new CalendarDateRange(DateTime.Today.AddDays(1), Date
 | Property | Type | Notes |
 |---|---|---|
 | `SelectedDate` | `DateTimeOffset?` | Note: **not** `DateTime` |
-| `DisplayDateStart` | `DateTimeOffset?` | Earliest selectable |
-| `DisplayDateEnd` | `DateTimeOffset?` | Latest selectable |
+| `MinYear` | `DateTimeOffset` | Earliest selectable |
+| `MaxYear` | `DateTimeOffset` | Latest selectable |
 | `DayFormat` | `string` | Day display format |
 | `MonthFormat` | `string` | Month display format |
 | `YearFormat` | `string` | Year display format |
@@ -289,8 +289,9 @@ calendar.BlackoutDates.Add(new CalendarDateRange(DateTime.Today.AddDays(1), Date
 
 <!-- Restrict range -->
 <DatePicker SelectedDate="{Binding AppointmentDate}"
-            DisplayDateStart="{Binding TodayOffset}"
-            DisplayDateEnd="{Binding MaxDateOffset}"/>
+            MinYear="{Binding MinDateOffset}"
+            MaxYear="{Binding MaxDateOffset}"/>
+<!-- CalendarDatePicker uses DisplayDateStart / DisplayDateEnd (DateTime?) instead -->
 ```
 
 ```csharp

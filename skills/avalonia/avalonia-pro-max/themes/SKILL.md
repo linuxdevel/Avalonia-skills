@@ -103,7 +103,7 @@ dotnet add package FluentAvaloniaUI   # 3.x for Avalonia 12, 2.5.x for Avalonia 
 </Application>
 ```
 
-Key controls: `NavigationView`, `Frame`, `InfoBar`, `TeachingTip`, `CommandBar`, `Expander` (rich), `ContentDialog`, `FAComboBox`, `NumberBox`, `TabView`, `SettingsExpander`.
+Key controls in 3.x (Avalonia 12): `FANavigationView`, `FAFrame`, `FAInfoBar`, `FATeachingTip`, `FACommandBar`, `FAContentDialog`, `FAComboBox`, `FANumberBox`, `FATabView`, `FASettingsExpander`. **(11.x)** In 2.x, the names have no `FA` prefix, except `FAComboBox`.
 
 Use **instead of** `FluentTheme` (FluentAvaloniaTheme already includes Fluent base).
 

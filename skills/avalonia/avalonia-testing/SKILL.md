@@ -84,7 +84,8 @@ public class MainWindowTests
         window.Show();
 
         var textBox = window.FindControl<TextBox>("NameBox")!;
-        textBox.RaiseTextInput("Hello");
+        textBox.Focus();
+        window.KeyTextInput("Hello"); // goes to the focused control
 
         await Task.Delay(50); // allow binding to propagate
         Assert.Equal("Hello", ((MainViewModel)window.DataContext!).Name);

@@ -77,12 +77,14 @@ myControl.KeyDown += (s, e) =>
 ```
 
 ```csharp
-myTextBox.TextInput += (s, e) =>
+// Use the tunnel phase: TextBox inserts the text before a "TextInput +=" handler runs.
+myTextBox.AddHandler(InputElement.TextInputEvent, (s, e) =>
 {
-    if (!char.IsDigit(e.Text![0]))
+    if (e.Text is { } text && !text.All(char.IsDigit))
         e.Handled = true; // block non-digit input
-};
+}, RoutingStrategies.Tunnel);
 ```
+This handler does not filter pasted text. Validate the value too.
 
 `KeyModifiers` flags: `None`, `Alt`, `Control`, `Shift`, `Meta` (combinable with `|`)
 
@@ -101,13 +103,12 @@ XAML registration:
 
 Code registration:
 ```csharp
-HotKeyManager.RegisterHotKey(myControl, new KeyGesture(Key.S, KeyModifiers.Control));
-HotKeyManager.SetHotKey(myButton, new KeyGesture(Key.F5));
+HotKeyManager.SetHotKey(myButton, new KeyGesture(Key.S, KeyModifiers.Control)); // target: Button, MenuItem or another ICommandSource
 ```
 
 Unregister:
 ```csharp
-HotKeyManager.SetHotKey(myControl, null);
+HotKeyManager.SetHotKey(myButton, null);
 ```
 
 ## Focus
@@ -157,9 +158,9 @@ Pseudoclasses for styling:
 </Style>
 ```
 
-Focus scope (contains Tab navigation):
+Keep Tab navigation inside a container:
 ```xml
-<Panel FocusManager.IsFocusScope="True">
+<Panel KeyboardNavigation.TabNavigation="Cycle">
     <!-- Tab cycles within this panel -->
 </Panel>
 ```
@@ -178,11 +179,16 @@ Focus scope (contains Tab navigation):
 ```
 
 ```csharp
+private double _scale = 1;       // current scale
+private double _startScale = 1;  // scale when the pinch began
+
 private void OnPinch(object? sender, PinchEventArgs e)
 {
-    _scale *= e.Scale;
+    _scale = _startScale * e.Scale;  // e.Scale is the total change since the pinch began
     myBorder.RenderTransform = new ScaleTransform(_scale, _scale);
 }
+
+private void OnPinchEnded(object? sender, PinchEndedEventArgs e) => _startScale = _scale;
 ```
 
 | Event (on `InputElement`) | Args |

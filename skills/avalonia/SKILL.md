@@ -52,17 +52,17 @@ A curated short-list of the most commonly needed community packages:
 
 | Need | Package |
 |---|---|
-| Message box dialogs | `MsgBox.Avalonia` |
+| Message box dialogs | `MessageBox.Avalonia` |
 | Hot reload during dev | `HotAvalonia` |
-| SVG images | `Svg.Skia` |
+| SVG images | `Svg.Controls.Skia.Avalonia` |
 | Animated GIFs | `AvaloniaGif` |
 | Charts | `LiveChartsCore.SkiaSharpView.Avalonia` or `ScottPlot.Avalonia` |
-| Code editor control | `AvaloniaEdit` |
+| Code editor control | `Avalonia.AvaloniaEdit` |
 | Docking layout | `Dock.Avalonia` |
-| Behaviors (DataTrigger replacement) | `Avalonia.Xaml.Behaviors` |
+| Behaviors (DataTrigger replacement) | `Xaml.Behaviors.Avalonia` |
 | Node editor | `NodifyAvalonia` (GitHub: BAndysc) |
 | Material theme | `Material.Avalonia` |
-| Fluent/WinUI controls | `FluentAvalonia` |
+| Fluent/WinUI controls | `FluentAvaloniaUI` |
 | Rich dialog service | `HanumanInstitute.MvvmDialogs.Avalonia` |
 | VLC media player | `LibVLCSharp.Avalonia` |
 | PDF viewer | `MuPDFCore` |

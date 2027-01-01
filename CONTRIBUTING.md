@@ -23,6 +23,10 @@ If you found a fault but have no fix, open an issue: https://github.com/linuxdev
    python3 -m py_compile skills/avalonia/avalonia-pro-max/preview-server/scripts/*.py
    for file in plugin.json .agents/plugins/*.json .cursor-plugin/*.json; do python3 -m json.tool "$file" > /dev/null || echo "Invalid JSON: $file"; done
    ```
+   Then check the skill file headers. This command must print nothing. If it prints a file, put the `description` in double quotes, because YAML does not allow a colon followed by a space in an unquoted value:
+   ```sh
+   grep -rnE --include=SKILL.md '^(name|description): [^"].*: ' skills
+   ```
    These commands check only the syntax. The repository has no automatic tests.
 7. Open the pull request from your branch to the branch `main` of `linuxdevel/Avalonia-skills`. Say what you changed, why you changed it and how you checked it.
 
