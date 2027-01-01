@@ -50,7 +50,7 @@ The user never has to install anything beyond what's already needed for Avalonia
 - A scratch project at `.preview/AvaloniaPreviewHost/` — the agent creates this on first use
 
 The scratch project is a bare Avalonia console app referencing:
-- `Avalonia` 12.1.x (default 12.1.4; `--avalonia-version` overrides, 11.3.x also supported)
+- `Avalonia` 12.2.x (default 12.2.2; `--avalonia-version` overrides, 11.3.x also supported)
 - `Avalonia.Themes.Fluent`
 - `Avalonia.Headless`
 - `Avalonia.Skia` + `Avalonia.HarfBuzz` (12.x: `UseSkia()` must be followed by `UseHarfBuzz()`, otherwise startup throws "No text shaping system configured")

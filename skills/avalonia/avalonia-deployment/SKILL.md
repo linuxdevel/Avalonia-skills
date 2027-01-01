@@ -18,11 +18,11 @@ Avalonia apps are .NET apps — standard `dotnet publish` with `-r <RID>` produc
 | Linux ARM64 | `linux-arm64` |
 
 ## Target Frameworks
-| | 11.3 | 12.0 / 12.1 |
+| | 11.3 | 12.0 / 12.1 / 12.2 |
 |---|---|---|
 | Desktop / shared | `net6.0`+, `netstandard2.0`, .NET Framework | `net8.0` min, `net10.0` recommended (no netstandard/.NET Framework) |
 | Android / iOS / Mac Catalyst | `net8.0-android` / `net8.0-ios` etc. | **`net10.0-android` / `net10.0-ios` / `net10.0-maccatalyst`** (required) |
-| Browser | `net8.0-browser`+ | `net8.0-browser`+ (`net10.0-browser` recommended) |
+| Browser | `net8.0-browser`+ | `net8.0-browser`+ (`net10.0-browser` recommended; `net11.0-browser` needs **(12.2+)**) |
 
 Removed in 12: `Avalonia.Browser.Blazor`, `Avalonia.Tizen`, `Avalonia.Direct2D1` (use Skia).
 
@@ -92,7 +92,7 @@ Separate project (`MyApp.Browser.csproj`):
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="Avalonia.Browser" Version="12.1.4"/>
+        <PackageReference Include="Avalonia.Browser" Version="12.2.2"/>
     </ItemGroup>
 </Project>
 ```
@@ -109,7 +109,7 @@ dotnet publish -c Release
         <TargetFramework>net10.0-android</TargetFramework>  <!-- (11.x) net8.0-android / net9.0-android -->
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="Avalonia.Android" Version="12.1.4"/>
+        <PackageReference Include="Avalonia.Android" Version="12.2.2"/>
     </ItemGroup>
 </Project>
 ```
@@ -122,7 +122,7 @@ Entry (12.0+): `MainActivity : AvaloniaMainActivity` + `[Application] AndroidApp
 ## iOS / Mac Catalyst
 ```xml
 <TargetFramework>net10.0-ios</TargetFramework>  <!-- (11.x) net8.0-ios / net9.0-ios -->
-<PackageReference Include="Avalonia.iOS" Version="12.1.4"/>
+<PackageReference Include="Avalonia.iOS" Version="12.2.2"/>
 ```
 Requires macOS + Xcode. Produces `.ipa`. iOS uses `ISingleViewApplicationLifetime` and the scene delegate lifecycle (12.0+; `AvaloniaAppDelegate.Window` is null after startup).
 

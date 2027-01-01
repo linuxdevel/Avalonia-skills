@@ -17,7 +17,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before you make a change. It contains th
 
 ## Technical accuracy
 - Do not write Avalonia APIs from memory. Check them against the official documentation or the Avalonia source code at the matching release tag.
-- Content without a version label must work in Avalonia 11.3, 12.0 and 12.1. Otherwise, add the label **(12.0+)**, **(12.1+)** or **(11.x)**.
+- Content without a version label must work in Avalonia 11.3, 12.0, 12.1 and 12.2. Otherwise, add the label **(12.0+)**, **(12.1+)**, **(12.2+)** or **(11.x)**, and name the alternative for older versions.
 - Say which code examples you built, and which you did not build.
 
 ## Actions that need the user's permission

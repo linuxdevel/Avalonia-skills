@@ -74,7 +74,7 @@ Displays content in tabbed panels. Tabs can be static (inline `TabItem`) or dyna
 </TabControl>
 ```
 
-**Icon template (12.0+):**
+**Icon template (12.0+):** (in 11.x, put the icon and the text in `HeaderTemplate`)
 
 ```xml
 <TabControl ItemsSource="{Binding Tabs}">
@@ -223,7 +223,7 @@ protected override void OnNavigatingFrom(NavigatingFromEventArgs args)
 
 Wide-screen sidebar: `DrawerLayoutBehavior="Split" DrawerBehavior="Locked"`, or `DrawerBreakpointLength="800"`. Compact rail: `DrawerLayoutBehavior="CompactInline"`.
 
-**CommandBar (12.0+)** — primary commands inline, secondary in an overflow menu. Elements implement `ICommandBarElement`: `CommandBarButton` (`Label`, `Icon`, `IsCompact`, `DynamicOverflowOrder`, plus `Button.Command`), `CommandBarToggleButton`, `CommandBarSeparator`. Props: `PrimaryCommands`, `SecondaryCommands`, `DefaultLabelPosition`, `IsDynamicOverflowEnabled`, `OverflowButtonVisibility`, `IsSticky`, `IsOpen`, `Content`; events `Opening/Opened/Closing/Closed`. Use standalone or via `ContentPage.TopCommandBar`/`BottomCommandBar`.
+**CommandBar (12.0+)** — primary commands inline, secondary in an overflow menu. Elements implement `ICommandBarElement`: `CommandBarButton` (`Label`, `Icon`, `IsCompact`, `DynamicOverflowOrder`, plus `Button.Command`), `CommandBarToggleButton`, `CommandBarSeparator`. Props: `PrimaryCommands`, `SecondaryCommands`, `DefaultLabelPosition`, `IsDynamicOverflowEnabled`, `OverflowButtonVisibility`, `IsSticky`, `IsOpen`, `Content`; events `Opening/Opened/Closing/Closed`. Use standalone or via `ContentPage.TopCommandBar`/`BottomCommandBar`. **(11.x)** Use a horizontal `StackPanel` with `Button`s, and a last `Button` with a `MenuFlyout` for the overflow commands.
 
 ```xml
 <CommandBar>
@@ -349,7 +349,7 @@ myControl.ContextMenu!.DataContext = this.DataContext;
 
 | `FlyoutBase` member | Notes |
 |---|---|
-| `IsOpen` | `StyledProperty<bool>` **(12.0+)** — bindable/settable. Setting `true` shows at the last placement target; no effect if `ShowAt` was never called |
+| `IsOpen` | `StyledProperty<bool>` **(12.0+)** — bindable/settable. Setting `true` shows at the last placement target; no effect if `ShowAt` was never called. **(11.x)** `IsOpen` is read-only; call `ShowAt` and `Hide` |
 | `ShowAt(Control)`, `Hide()`, `Target` | All versions |
 | `Opened`, `Closed` | Events |
 
@@ -408,7 +408,7 @@ Platform-native menus. Used for macOS app menus and TrayIcon menus.
 </NativeMenu.Menu>
 ```
 
-**macOS Dock menu — `NativeDock.Menu` (12.0+):** attached property `NativeDock.Menu` (`NativeMenu`); `NativeDock.GetMenu/SetMenu`. Supported where a `NativeMenu` can attach to the dock (macOS).
+**macOS Dock menu — `NativeDock.Menu` (12.0+):** attached property `NativeDock.Menu` (`NativeMenu`); `NativeDock.GetMenu/SetMenu`. Supported where a `NativeMenu` can attach to the dock (macOS). **(11.x)** No equivalent.
 
 ```xml
 <!-- App.axaml -->

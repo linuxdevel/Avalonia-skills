@@ -298,6 +298,33 @@ For full layout concepts see `avalonia-layout`. Quick API reference:
 </WrapPanel>
 ```
 
+`ItemSpacing` and `LineSpacing` set the gaps. `ItemsAlignment` is `Start`, `Center` or `End`. **(12.2+)** `ItemsAlignment` also accepts `Justify`, `Stretch` and `StretchAll`. In older versions, use `UniformGrid` for columns that fill the row.
+
+### FlexPanel (12.2+)
+
+Works like CSS flexbox. Core `Avalonia` package, no xmlns prefix.
+
+```xml
+<FlexPanel Direction="Row" Wrap="Wrap" JustifyContent="SpaceBetween" AlignItems="Center"
+           ColumnSpacing="8" RowSpacing="8">
+    <TextBlock Text="Title"/>
+    <TextBox Flex.Grow="1" Flex.Basis="200"/>   <!-- takes the free space -->
+    <Button Content="Search" Flex.Shrink="0"/>
+</FlexPanel>
+```
+
+| Member | Values |
+|---|---|
+| `Direction` | `Row`, `RowReverse`, `Column`, `ColumnReverse` |
+| `Wrap` | `NoWrap`, `Wrap`, `WrapReverse` |
+| `JustifyContent` | `FlexStart`, `FlexEnd`, `Center`, `SpaceBetween`, `SpaceAround`, `SpaceEvenly` |
+| `AlignItems`, `Flex.AlignSelf` | `FlexStart`, `FlexEnd`, `Center`, `Stretch` |
+| `AlignContent` | `FlexStart`, `FlexEnd`, `Center`, `Stretch`, `SpaceBetween`, `SpaceAround`, `SpaceEvenly` |
+| `Flex.Grow`, `Flex.Shrink`, `Flex.Order` | Numbers, set on a child |
+| `Flex.Basis` | `Auto`, a number such as `200`, or a percentage such as `50%`, set on a child |
+
+**Older versions:** use a `Grid` with `*` and `Auto` columns to share free space, or a `WrapPanel` to wrap.
+
 ### DockPanel
 
 ```xml

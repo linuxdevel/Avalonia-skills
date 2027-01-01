@@ -189,7 +189,7 @@ var first = fm?.FindFirstFocusableElement();
 
 ## Platform Feedback (12.1+)
 
-Haptic/sound feedback on Android and iOS, configurable via the `PlatformFeedback` API (`Avalonia.Controls`). Not in 12.0 or 11.x. Built-in controls use it automatically; consult the 12.1 API reference before using it from custom controls.
+Haptic/sound feedback on Android and iOS, configurable via the `PlatformFeedback` API (`Avalonia.Controls`). Not in 12.0 or 11.x; there, call the native platform API (see `avalonia-mobile`). Built-in controls use it automatically; consult the 12.1 API reference before using it from custom controls.
 
 ## In-App Notifications
 

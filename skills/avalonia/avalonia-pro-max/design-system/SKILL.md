@@ -174,7 +174,7 @@ Usage: `<TextBlock Classes="h1">Dashboard</TextBlock>`
 
 ### Fonts, variable fonts, letter spacing, text rendering
 
-- **Ship static font files** (one `.ttf`/`.otf` per weight). Variable-font axis control is **not a released Avalonia feature**: as of the last check, the `fvar`/`avar` parsing and `FontVariations` property PRs were still open on GitHub (AvaloniaUI/Avalonia #22179, #22185), so do not rely on `wght`/`wdth` axes or `FontVariations`. Weight selection works by matching static files via `FontWeight`.
+- **Ship static font files** (one `.ttf`/`.otf` per weight). This works in every version. **(12.2+)** Variable font axes are supported: `<TextBlock FontVariations="wght=650, wdth=85"/>`. Older versions have no `FontVariations` property, so use static files and `FontWeight`.
 - **(12.0+)** Only TrueType (`.ttf`) and OpenType (`.otf`) fonts are supported; legacy Type 1 (`.pfb`/`.pfm`) fonts no longer load.
 - **Letter spacing:** `TextElement.LetterSpacing` is an inherited attached property on all templated controls **(12.0+)**, so you can set it once on a parent control. In 11.x it is `TextBlock.LetterSpacing` only (not inherited). XAML on a `TextBlock` is source-compatible across versions. Use small positive values (e.g. `0.5`) for uppercase labels, slightly negative for large headings.
 - **Text rendering options (12.0+):** `TextOptions.TextRenderingMode`, `TextOptions.TextHintingMode` and `TextOptions.BaselinePixelAlignment` live on `TextOptions`. In 11.x the mode is `RenderOptions.TextRenderingMode` **(11.x)** — do not mix.

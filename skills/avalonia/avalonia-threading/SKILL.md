@@ -4,7 +4,7 @@ description: Use when code touches Avalonia threading — updating UI from backg
 ---
 # Avalonia Threading
 
-Version labels per `avalonia-versions`: **(12.0+)**, **(11.x)**, no label = 11.3/12.0/12.1.
+Version labels per `avalonia-versions`: **(12.0+)**, **(11.x)**, no label = 11.3/12.0/12.1/12.2.
 
 ## Core Rules
 
@@ -246,6 +246,8 @@ void SafeUpdate(AvaloniaObject target, Action a)
     else target.Dispatcher.Post(a);
 }
 ```
+
+**(11.x)** There is no `Dispatcher.Yield`. Use `await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);` in the loop instead.
 
 `Dispatcher.Yield()` is for UI-thread loops. Truly heavy work still belongs in `Task.Run`.
 

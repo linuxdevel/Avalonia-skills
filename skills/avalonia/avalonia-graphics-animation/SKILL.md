@@ -243,6 +243,20 @@ In styles (apply to all matching controls):
 | `RenderOptions.TextRenderingMode` | `TextOptions.TextRenderingMode` (`TextOptions` also has `TextHintingMode`, `BaselinePixelAlignment`) |
 | `TextBlock.LetterSpacingProperty` (C#) | `TextElement.LetterSpacingProperty` |
 
+## Backdrop Effects (12.2+)
+
+`BackdropEffect` applies an effect to everything that is drawn **behind** the element. `Effect` changes the element itself.
+
+```xml
+<Border BackdropEffect="blur(20)" Background="#80FFFFFF" CornerRadius="12" Padding="20">
+    <TextBlock Text="Frosted panel"/>
+</Border>
+```
+
+`BackdropEffectBoundsSource` is `Layout` or `Subtree`. `BackdropEffectCache` is `Default`, `Retained` (keeps a snapshot) or `Volatile` (reads the background on every draw).
+
+**Older versions:** there is no equivalent for one element. Use a semi-transparent `Background`. For a whole window, use `TransparencyLevelHint` with `ExperimentalAcrylicBorder`.
+
 ## Custom Drawing & Composition (12.0+ changes)
 
 - `DrawingContext.PushPreTransform` / `PushPostTransform` / `PushTransformContainer` removed → `context.PushTransform(matrix)`.

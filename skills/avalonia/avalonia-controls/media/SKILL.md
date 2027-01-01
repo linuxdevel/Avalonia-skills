@@ -121,7 +121,7 @@ Vector image source built from geometry. Use for scalable icons embedded as imag
 </Image>
 ```
 
-**`DrawingImage.Viewbox` (12.0+)** — `Rect?` in DIPs: which region of the `Drawing` to render. Crops the drawing or adds empty space around it. `null` (default) = the drawing's own bounds. Not in 11.x.
+**`DrawingImage.Viewbox` (12.0+)** — `Rect?` in DIPs: which region of the `Drawing` to render. Crops the drawing or adds empty space around it. `null` (default) = the drawing's own bounds. **(11.x)** Use a `DrawingBrush` with `SourceRect` instead.
 
 ```xml
 <DrawingImage Viewbox="0,0,64,64" Drawing="{StaticResource IconDrawing}"/>

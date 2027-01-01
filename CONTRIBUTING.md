@@ -32,7 +32,8 @@ If you found a fault but have no fix, open an issue: https://github.com/linuxdev
 
 ## Rules for skill files
 - Each skill is a folder under `skills/avalonia/` that contains a `SKILL.md` file. The file must start with a `name` and a `description` between `---` lines. The `description` tells the agent when to load the skill.
-- Mark content that does not work in all supported Avalonia versions with **(12.0+)**, **(12.1+)** or **(11.x)**. Content without a label must work in 11.3, 12.0 and 12.1.
+- Mark content that does not work in all supported Avalonia versions with **(12.0+)**, **(12.1+)**, **(12.2+)** or **(11.x)**. Content without a label must work in 11.3, 12.0, 12.1 and 12.2.
+- For each **(12.0+)**, **(12.1+)** or **(12.2+)** feature, name the alternative for older versions, or say that there is no equivalent. Also add a row to the table "When the Project's Version Does Not Have a Feature" in `skills/avalonia/avalonia-versions/SKILL.md`.
 - Keep skill files short. Prefer a correct code example to a long explanation.
 - If you add, rename or remove a skill, also update:
   - the routing table in `skills/avalonia/SKILL.md`, or in the router skill of the group, such as `skills/avalonia/avalonia-controls/SKILL.md`
