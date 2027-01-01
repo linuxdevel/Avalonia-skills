@@ -1,0 +1,19 @@
+{
+  "name": "avalonia-skills",
+  "displayName": "Avalonia Skills",
+  "version": "0.1.0",
+  "description": "Version-aware skills for building, styling, testing, and deploying Avalonia cross-platform .NET apps (11.3 / 12.0 / 12.1).",
+  "author": {
+    "name": "Avalonia Skills contributors"
+  },
+  "homepage": "https://github.com/linuxdevel/Avalonia-skills",
+  "repository": "https://github.com/linuxdevel/Avalonia-skills",
+  "license": "MIT",
+  "keywords": [
+    "avalonia",
+    "dotnet",
+    "xaml",
+    "cross-platform",
+    "grok-build"
+  ]
+}

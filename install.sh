@@ -21,6 +21,8 @@ AGENT_DIRS=(
     "${HOME}/.config/opencode/skills"
     "${HOME}/.claude/skills"
     "${HOME}/.agents/skills"
+    "${HOME}/.cursor/skills"
+    "${HOME}/.grok/skills"
 )
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
@@ -56,7 +58,7 @@ while [[ $# -gt 0 ]]; do
                     error "'--target $EXTRA_TARGET' looks like a placeholder, not a real path."
                     error "Pass a real directory, e.g.:  --target \"\$HOME/my-agent/skills\""
                     error "Or omit --target — the installer auto-detects ~/.config/opencode/skills,"
-                    error "~/.claude/skills, and ~/.agents/skills."
+                    error "~/.claude/skills, ~/.agents/skills, ~/.cursor/skills, and ~/.grok/skills."
                     exit 1
                     ;;
             esac
@@ -67,6 +69,8 @@ while [[ $# -gt 0 ]]; do
             printf "  Installs Avalonia skills to all detected agent directories.\n"
             printf "  Physical files go to: %s\n" "${CANONICAL_DIR}"
             printf "  Symlinks are created in each detected agent's skills directory.\n"
+            printf "  Detected targets include OpenCode, Claude Code, shared ~/.agents/skills,\n"
+            printf "  Grok Build / Cursor (~/.cursor/skills), and Grok Build TUI (~/.grok/skills).\n"
             printf "  Use --target only with a real path (e.g. \$HOME/my-agent/skills).\n"
             exit 0
             ;;
@@ -131,6 +135,11 @@ fi
 # ── Find agent directories ────────────────────────────────────────────────────
 
 header "Detecting agent skills directories"
+
+# Create skill dirs for products that are already installed (do not invent empty homes).
+[[ -d "${HOME}/.cursor" ]] && mkdir -p "${HOME}/.cursor/skills"
+[[ -d "${HOME}/.grok" ]] && mkdir -p "${HOME}/.grok/skills"
+[[ -d "${HOME}/.agents" ]] && mkdir -p "${HOME}/.agents/skills"
 
 FOUND_DIRS=()
 
