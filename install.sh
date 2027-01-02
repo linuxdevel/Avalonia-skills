@@ -15,6 +15,9 @@ set -eu
 REPO_URL="https://github.com/linuxdevel/Avalonia-skills"
 CANONICAL_DIR="${HOME}/.local/share/avalonia-skills"
 SKILL_NAME="avalonia"
+# Backups must stay outside the agent skills directories. Otherwise an agent
+# could load the old skills from the backup.
+BACKUP_ROOT="${HOME}/.local/share/avalonia-skills-backups"
 
 # Known agent skills directories (checked in order)
 AGENT_DIRS=(
@@ -85,6 +88,41 @@ done
 
 header "Avalonia Skills Installer"
 
+# Folder for the backups of this run. Empty until the first backup is made.
+RUN_BACKUP_DIR=""
+
+# Moves the directory "$1" into the backup folder of this run.
+back_up_directory() {
+    local source_dir="$1" backup_name
+    if [[ -z "$RUN_BACKUP_DIR" ]]; then
+        mkdir -p "${BACKUP_ROOT}"
+        RUN_BACKUP_DIR="$(mktemp -d "${BACKUP_ROOT}/$(date +%Y%m%d%H%M%S)-XXXXXX")"
+    fi
+    # Use the original path as the name, so that backups of several agents
+    # cannot overwrite each other. Example: claude_skills_avalonia. The leading
+    # dot is removed, because "ls" hides names that start with a dot.
+    backup_name="${source_dir#"${HOME}/"}"
+    backup_name="${backup_name#/}"
+    backup_name="${backup_name#.}"
+    backup_name="${backup_name//\//_}"
+    warn "Moving the existing ${source_dir} to ${RUN_BACKUP_DIR}/${backup_name}"
+    mv "${source_dir}" "${RUN_BACKUP_DIR}/${backup_name}"
+}
+
+# Deletes the backups of earlier runs. Does nothing if this run made no backup,
+# so the latest backup always stays.
+remove_older_backups() {
+    [[ -n "$RUN_BACKUP_DIR" ]] || return 0
+    local old
+    for old in "${BACKUP_ROOT}"/[0-9]*-*/; do
+        old="${old%/}"
+        if [[ -d "$old" && ! -L "$old" && "$old" != "$RUN_BACKUP_DIR" ]]; then
+            info "Deleting the older backup: ${old}"
+            rm -rf "${old}"
+        fi
+    done
+}
+
 # Replaces "$2" with the complete directory "$1". The old copy is removed only
 # after the new copy exists, so a failed download never deletes an installed copy.
 replace_directory() {
@@ -129,10 +167,7 @@ download_skills() {
         git clone --depth=1 "${REPO_URL}" "${new_copy}"
         if [[ -d "${dest}/.git" ]]; then
             # The clone may contain changes that the user made, so keep it.
-            local backup
-            backup="${dest}.backup.$(date +%Y%m%d%H%M%S)"
-            warn "Keeping the previous clone at ${backup}"
-            mv "${dest}" "${backup}"
+            back_up_directory "${dest}"
         fi
         replace_directory "${new_copy}" "${dest}"
     elif command -v curl &>/dev/null; then
@@ -188,6 +223,7 @@ if [[ ${#FOUND_DIRS[@]} -eq 0 ]]; then
     warn "Tried: ${AGENT_DIRS[*]}"
     warn "Use --target /real/path to specify a directory manually (no placeholders)."
     warn "Physical files are available at: ${CANONICAL_DIR}/skills/${SKILL_NAME}"
+    remove_older_backups
     exit 0
 fi
 
@@ -214,9 +250,7 @@ for agent_dir in "${FOUND_DIRS[@]}"; do
         fi
     elif [[ -d "$link" && ! -L "$link" ]]; then
         # Real directory exists — back it up
-        backup="${link}.backup.$(date +%Y%m%d%H%M%S)"
-        warn "Directory exists at $link — backing up to $backup"
-        mv "$link" "$backup"
+        back_up_directory "$link"
         ln -sfn "${SKILLS_SOURCE}" "${link}"
     else
         ln -sfn "${SKILLS_SOURCE}" "${link}"
@@ -225,6 +259,8 @@ for agent_dir in "${FOUND_DIRS[@]}"; do
     success "Installed: $link -> ${SKILLS_SOURCE}"
     ((install_count++)) || true
 done
+
+remove_older_backups
 
 # ── Summary ───────────────────────────────────────────────────────────────────
 
@@ -236,6 +272,10 @@ if [[ $skip_count -gt 0 ]]; then
     printf "  ${BOLD}Already current:${RESET}   %d location(s)\n" "$skip_count"
 fi
 printf "  ${BOLD}Physical files:${RESET}    %s\n" "${CANONICAL_DIR}"
+if [[ -n "$RUN_BACKUP_DIR" ]]; then
+    printf "  ${BOLD}Backup:${RESET}            %s\n" "${RUN_BACKUP_DIR}"
+    printf "  The next run that makes a backup deletes this one. Copy any files that you want to keep.\n"
+fi
 printf "\n"
 printf "  ${BOLD}Skills available:${RESET}\n"
 printf "    avalonia                 — master router\n"
